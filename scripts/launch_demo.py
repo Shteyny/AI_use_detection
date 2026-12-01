@@ -1,5 +1,6 @@
 """Open an existing local demo or start it and open the browser once healthy."""
 
+import json
 import subprocess
 import sys
 import time
@@ -25,9 +26,15 @@ def main():
         webbrowser.open(URL)
         print("Demo is already running:", URL)
         return
+    runtime = ROOT / ".runtime.json"
+    interpreter = sys.executable
+    if runtime.exists():
+        candidate = Path(json.loads(runtime.read_text())["python"])
+        if candidate.is_file():
+            interpreter = str(candidate)
     process = subprocess.Popen(
         [
-            sys.executable,
+            interpreter,
             "-m",
             "streamlit",
             "run",

@@ -11,9 +11,17 @@ import numpy as np
 import streamlit as st
 
 from ai_use_detection.application.pipeline import VideoPipeline
+from ai_use_detection.application.quality import assess_audio
+from ai_use_detection.application.reporting import (
+    LABELS_RU,
+    audio_report,
+    result_window,
+    video_report,
+)
 from ai_use_detection.application.triage import TriageService
 from ai_use_detection.audio.io import read_wav
 from ai_use_detection.audio.mel_spectrogram import log_mel_spectrogram
+from ai_use_detection.core.domain.detection_result import DetectionResult
 from ai_use_detection.core.domain.labels import DetectionLabel
 from ai_use_detection.ui.streaming import LiveAudioProcessor, LiveVideoProcessor, draw_observations
 from ai_use_detection.video.capture import OpenCVSource
@@ -34,6 +42,7 @@ def observation_rows(observations: list) -> list[dict]:
         {
             "Участник": item.track_id,
             "Метка": item.result.label.value,
+            "Результат": LABELS_RU[item.result.label.value],
             "Оценка модели": round(item.result.confidence, 3)
             if item.result.probabilities
             else None,
@@ -54,7 +63,81 @@ def load_classifier(path: str, kind: str):
     torch.set_num_threads(4)
     cv2.setNumThreads(2)
 
+    if Path(path).suffix.lower() == ".json":
+        from ai_use_detection.models.transfer import TransferClassifier
+
+        return TransferClassifier(path, kind)
     return TorchVideoClassifier(path) if kind == "video" else TorchAudioClassifier(path)
+
+
+def make_detector(config: dict):
+    if config.get("face_detector"):
+        from ai_use_detection.video.yunet import YuNetFaceDetector
+
+        return YuNetFaceDetector(PROJECT_ROOT / config["face_detector"])
+    return HaarFaceDetector()
+
+
+def render_report(report: dict) -> None:
+    st.subheader("Подробный анализ")
+    st.write(report["conclusion_ru"])
+    st.metric("Покрытие пригодными данными", f"{report['coverage']:.0%}")
+    if report["kind"] == "audio":
+        st.caption(
+            "Доля записи, для которой удалось получить решение. "
+            "Остаток короче двух секунд не оценивается."
+        )
+        st.dataframe(
+            [
+                {
+                    "Начало, с": w["start_s"],
+                    "Конец, с": w["end_s"],
+                    "Результат": w["label_ru"],
+                    "P(TTS)": w["p_tts"],
+                    "Уровень, дБFS": round(w["quality"]["rms_dbfs"], 1),
+                    "Доля речи по VAD": w["quality"]["speech_fraction"],
+                    "Причины ограничений": "; ".join(w["quality"]["reasons"]),
+                }
+                for w in report["windows"]
+            ],
+            hide_index=True,
+        )
+        timeline = {w["start_s"]: w["p_tts"] for w in report["windows"] if w["p_tts"] is not None}
+        if timeline:
+            import pandas as pd
+
+            st.line_chart(pd.DataFrame({"Оценка TTS": timeline}))
+    else:
+        st.write(
+            f"Обработано кадров: {report['frames_processed']}; "
+            f"лицо найдено на {report['frames_with_face']} кадрах."
+        )
+        if report["intervals"]:
+            st.dataframe(
+                [
+                    {
+                        "Лицо": i["track_id"],
+                        "Начало, с": round(i["start_s"], 2),
+                        "Конец, с": round(i["end_s"], 2),
+                    }
+                    for i in report["intervals"]
+                ],
+                hide_index=True,
+            )
+    with st.expander("Как понимать результат и его ограничения"):
+        st.write(
+            "Модель сравнивает вычисленные признаки с закономерностями обучающих данных. "
+            "Числовая оценка пока не является калиброванной вероятностью подделки."
+        )
+        for limitation in report["limitations_ru"]:
+            st.write("• " + limitation)
+    st.download_button(
+        "Скачать подробный отчёт JSON",
+        json.dumps(report, indent=2, ensure_ascii=False),
+        "analysis-report.json",
+        "application/json",
+        on_click="ignore",
+    )
 
 
 def main() -> None:
@@ -110,7 +193,7 @@ def main() -> None:
         context = webrtc_streamer(
             key=f"moderator-{video_path}-{audio_path}",
             video_processor_factory=lambda: LiveVideoProcessor(
-                VideoPipeline(HaarFaceDetector(), video_model)
+                VideoPipeline(make_detector(config), video_model)
             ),
             audio_processor_factory=lambda: LiveAudioProcessor(audio_model),
             media_stream_constraints={"video": {"width": 640, "height": 480}, "audio": True},
@@ -188,10 +271,21 @@ def main() -> None:
                     st.write("UNKNOWN — аудиомодель не загружена.")
                 else:
                     started = perf_counter()
-                    results = [
-                        audio_model.predict(samples[start : start + 32000], rate)
-                        for start in range(0, len(samples) - 32000 + 1, 32000)
-                    ]
+                    results, windows = [], []
+                    for start in range(0, len(samples) - 32000 + 1, 32000):
+                        chunk = samples[start : start + 32000]
+                        quality = assess_audio(chunk, rate)
+                        result = (
+                            audio_model.predict(chunk, rate)
+                            if quality.usable
+                            else DetectionResult(
+                                DetectionLabel.UNKNOWN, 0, explanation="; ".join(quality.reasons)
+                            )
+                        )
+                        results.append(result)
+                        windows.append(
+                            result_window(result, quality, start / rate, (start + 32000) / rate)
+                        )
                     elapsed = (perf_counter() - started) * 1000
                     st.metric("Время аудиоанализа, мс", round(elapsed, 1))
                     st.dataframe(
@@ -208,12 +302,17 @@ def main() -> None:
                     )
                     if not results:
                         st.write("UNKNOWN — для анализа нужно не менее 2 секунд аудио.")
+                    render_report(
+                        audio_report(windows, Path(audio_path).stem, len(samples) / rate, elapsed)
+                    )
             else:
-                pipeline = VideoPipeline(HaarFaceDetector(), video_model)
+                pipeline = VideoPipeline(make_detector(config), video_model)
                 preview, table, progress = st.empty(), st.empty(), st.progress(0.0)
-                events = []
+                events, detailed_events = [], []
                 latencies = []
+                started = perf_counter()
                 with OpenCVSource(path) as capture:
+                    fps = capture.fps
                     processed = 0
                     for index, frame in capture.frames():
                         observations = pipeline.process(frame)
@@ -224,6 +323,16 @@ def main() -> None:
                             preview.image(draw_observations(frame, observations), channels="BGR")
                             table.dataframe(rows, hide_index=True)
                         events.extend({"Кадр": index, **row} for row in rows)
+                        detailed_events.extend(
+                            {
+                                "frame": index,
+                                "track_id": o.track_id,
+                                "label": o.result.label.value,
+                                "score": o.result.confidence,
+                                "reason_ru": o.result.explanation,
+                            }
+                            for o in observations
+                        )
                         processed += 1
                         if index % 5 == 0:
                             progress.progress(min(1.0, processed / max_frames))
@@ -236,11 +345,21 @@ def main() -> None:
                 table.dataframe(rows, hide_index=True)
                 st.metric("Обработка кадра p95, мс", round(float(np.percentile(latencies, 95)), 1))
                 st.success(f"Обработано кадров: {processed}")
+                render_report(
+                    video_report(
+                        detailed_events,
+                        processed,
+                        fps,
+                        Path(video_path).stem if video_path else "не загружена",
+                        (perf_counter() - started) * 1000,
+                    )
+                )
                 st.download_button(
                     "Скачать журнал JSON",
                     json.dumps(events, ensure_ascii=False),
                     "review.json",
                     "application/json",
+                    on_click="ignore",
                 )
     except Exception as error:
         st.error(f"Не удалось обработать файл: {error}")

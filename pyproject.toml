@@ -15,6 +15,7 @@ ml = ["torch>=2.6,<3"]
 ui = ["streamlit>=1.40,<2", "streamlit-webrtc>=0.47,<1", "opencv-python-headless>=4.8,<4.12"]
 dev = ["pytest>=7.4,<9", "ruff>=0.5,<1"]
 data = ["requests>=2.31,<3", "soundfile>=0.12,<1"]
+advanced = ["transformers>=4.49,<5", "torchvision>=0.21,<1", "scikit-learn>=1.5,<2", "webrtcvad-wheels>=2.0,<3"]
 
 [project.scripts]
 ai-use = "ai_use_detection.cli:main"

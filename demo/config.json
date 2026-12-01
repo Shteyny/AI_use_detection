@@ -1,5 +1,5 @@
 {
-  "audio_checkpoint": "checkpoints/audio-demo-long.pt",
+  "audio_checkpoint": "checkpoints/audio-wavlm-baseline.json",
   "examples": [
     {
       "title": "Аудио · LIVE · LA_E_1171007",
@@ -72,6 +72,7 @@
       "truth": "DEEPFAKE"
     }
   ],
-  "video_checkpoint": "checkpoints/video-demo-spatial.pt",
-  "evaluation": "Отложенные подвыборки: audio: test n=600, F1=0.748, recall=0.605, specificity=0.904; video: test n=146, F1=0.718, recall=0.575, specificity=0.973"
+  "video_checkpoint": "checkpoints/video-efficientnet.json",
+  "evaluation": "Контрольные подвыборки: аудио ASVspoof n=600, F1=0.950, Recall=0.905; видео DeepfakeTIMIT n=320, F1=0.987, Recall=0.981. Перенос на реальные конференции не подтверждён.",
+  "face_detector": "checkpoints/face_detection_yunet_2023mar.onnx"
 }

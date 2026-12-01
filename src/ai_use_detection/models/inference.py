@@ -66,7 +66,7 @@ class CheckpointClassifier:
             self.labels[index],
             float(scores[index]),
             dict(zip(self.labels, map(float, scores), strict=True)),
-            "Experimental model score; requires human review and independent validation.",
+            "Экспериментальная оценка модели; требуется ручная проверка.",
         )
 
 

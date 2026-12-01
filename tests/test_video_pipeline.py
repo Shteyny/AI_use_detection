@@ -98,10 +98,17 @@ def test_realtime_processors_and_error_visibility():
     assert audio.snapshot() == (None, "")
 
 
-def test_audio_queued_frames_are_not_dropped():
+def test_audio_queued_frames_are_not_dropped(monkeypatch):
     import asyncio
 
     import av
+
+    from ai_use_detection.application.quality import AudioQuality
+
+    monkeypatch.setattr(
+        "ai_use_detection.ui.streaming.assess_audio",
+        lambda *_: AudioQuality(2, -20, 0, 0.8, True, ()),
+    )
 
     class AudioClassifier:
         calls = 0

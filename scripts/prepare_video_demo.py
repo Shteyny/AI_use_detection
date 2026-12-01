@@ -1,7 +1,7 @@
 """Bounded author-hosted VidTIMIT/DeepfakeTIMIT subset, disjoint swap pairs."""
 
-import hashlib
 import argparse
+import hashlib
 import json
 import tarfile
 import zipfile
@@ -69,12 +69,21 @@ Lecture Notes in Computer Science (LNCS), Vol. 5558, pp. 199-208, 2009.
         if not full:
             indices = indices[:8]
         selected = [pairs[i] for i in indices]
+
         def split_for(index):
             if not full:
                 return "test" if index < 2 else "validation" if index < 4 else "train"
             # Old test identities are excluded, never recycled into training.
-            return ("regression" if index < 2 else "validation" if index < 4
-                    else "train" if index < 12 else "test")
+            return (
+                "regression"
+                if index < 2
+                else "validation"
+                if index < 4
+                else "train"
+                if index < 12
+                else "test"
+            )
+
         assignments = {
             person: (
                 split_for(i),

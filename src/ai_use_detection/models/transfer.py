@@ -17,24 +17,33 @@ class SpeechEncoder:
     def __init__(self, path: str, device: str = "auto"):
         from transformers import AutoFeatureExtractor, AutoModel
 
-        self.device = torch.device("cuda" if device == "auto" and torch.cuda.is_available()
-                                   else "cpu" if device == "auto" else device)
+        self.device = torch.device(
+            "cuda"
+            if device == "auto" and torch.cuda.is_available()
+            else "cpu"
+            if device == "auto"
+            else device
+        )
         self.processor = AutoFeatureExtractor.from_pretrained(path, local_files_only=True)
-        self.model = AutoModel.from_pretrained(path, local_files_only=True,
-                                              trust_remote_code=False).eval().to(self.device)
+        self.model = (
+            AutoModel.from_pretrained(path, local_files_only=True, trust_remote_code=False)
+            .eval()
+            .to(self.device)
+        )
         depth = self.model.config.num_hidden_layers
         self.layers = sorted(set([1, 3, 6, depth // 2, depth]))
         self.lock = Lock()
 
     def encode(self, samples: list[np.ndarray]) -> np.ndarray:
-        inputs = self.processor(samples, sampling_rate=16000, padding=True,
-                                return_tensors="pt")
+        inputs = self.processor(samples, sampling_rate=16000, padding=True, return_tensors="pt")
         with self.lock, torch.inference_mode():
             inputs = {key: value.to(self.device) for key, value in inputs.items()}
             states = self.model(**inputs, output_hidden_states=True).hidden_states
             features = []
             for index in self.layers:
-                features.extend([states[index].mean(dim=1), states[index].std(dim=1, unbiased=False)])
+                features.extend(
+                    [states[index].mean(dim=1), states[index].std(dim=1, unbiased=False)]
+                )
             return torch.cat(features, dim=1).cpu().numpy()
 
 
@@ -42,8 +51,13 @@ class VisionEncoder:
     def __init__(self, path: str, device: str = "auto"):
         from torchvision.models import efficientnet_b0
 
-        self.device = torch.device("cuda" if device == "auto" and torch.cuda.is_available()
-                                   else "cpu" if device == "auto" else device)
+        self.device = torch.device(
+            "cuda"
+            if device == "auto" and torch.cuda.is_available()
+            else "cpu"
+            if device == "auto"
+            else device
+        )
         backbone = efficientnet_b0(weights=None)
         backbone.load_state_dict(torch.load(path, map_location="cpu", weights_only=True))
         self.model = backbone.features.eval().to(self.device)
@@ -52,13 +66,16 @@ class VisionEncoder:
     def encode(self, clips: list[np.ndarray]) -> np.ndarray:
         array = np.stack([clip[np.linspace(0, len(clip) - 1, 4).astype(int)] for clip in clips])
         batch, time, height, width, _ = array.shape
-        frames = torch.from_numpy(array).permute(0, 1, 4, 2, 3).reshape(batch * time, 3, height, width)
+        frames = (
+            torch.from_numpy(array).permute(0, 1, 4, 2, 3).reshape(batch * time, 3, height, width)
+        )
         with self.lock, torch.inference_mode():
             frames = frames.to(self.device).float()
-            frames = nn.functional.interpolate(frames, size=(224, 224), mode="bilinear",
-                                                align_corners=False, antialias=True)
-            mean = frames.new_tensor([.485, .456, .406])[None, :, None, None]
-            std = frames.new_tensor([.229, .224, .225])[None, :, None, None]
+            frames = nn.functional.interpolate(
+                frames, size=(224, 224), mode="bilinear", align_corners=False, antialias=True
+            )
+            mean = frames.new_tensor([0.485, 0.456, 0.406])[None, :, None, None]
+            std = frames.new_tensor([0.229, 0.224, 0.225])[None, :, None, None]
             features = self.model((frames - mean) / std).flatten(2)
             spatial = torch.cat([features.mean(2), features.std(2, unbiased=False)], dim=1)
             spatial = spatial.reshape(batch, time, -1)
@@ -73,14 +90,16 @@ class TransferClassifier:
             raise ValueError("unsupported classifier bundle")
         root = self.bundle_path.parent
         self.encoder = (SpeechEncoder if kind == "audio" else VisionEncoder)(
-            str((root / self.info["encoder_path"]).resolve()), device)
+            str((root / self.info["encoder_path"]).resolve()), device
+        )
         with np.load(root / self.info["head_path"], allow_pickle=False) as head:
             self.mean, self.scale = head["mean"], head["scale"]
             self.coef, self.intercept = head["coef"], float(head["intercept"].item())
         if self.mean.shape != self.scale.shape or self.coef.shape != self.mean.shape:
             raise ValueError("invalid linear classifier dimensions")
-        if np.any(self.scale <= 0) or not all(np.isfinite(v).all() for v in
-                                             (self.mean, self.scale, self.coef, self.intercept)):
+        if np.any(self.scale <= 0) or not all(
+            np.isfinite(v).all() for v in (self.mean, self.scale, self.coef, self.intercept)
+        ):
             raise ValueError("nonfinite or invalid classifier parameters")
         self.kind = kind
         self.positive = DetectionLabel.TTS if kind == "audio" else DetectionLabel.DEEPFAKE
@@ -92,9 +111,10 @@ class TransferClassifier:
     def predict(self, samples, sample_rate: int | None = None) -> DetectionResult:
         if self.kind == "audio":
             audio = resample_mono(samples, sample_rate, 16000)
-            if len(audio) < 8000 or np.sqrt(np.mean(audio ** 2)) < 1e-4:
-                return DetectionResult(DetectionLabel.UNKNOWN, 0,
-                                       explanation="Недостаточно пригодного аудиосигнала")
+            if len(audio) < 8000 or np.sqrt(np.mean(audio**2)) < 1e-4:
+                return DetectionResult(
+                    DetectionLabel.UNKNOWN, 0, explanation="Недостаточно пригодного аудиосигнала"
+                )
             features = self.encoder.encode([audio.astype(np.float32)])
         else:
             array = np.asarray(samples, dtype=np.float32)
@@ -106,6 +126,10 @@ class TransferClassifier:
         score = float(self.probabilities(features)[0])
         probabilities = {DetectionLabel.LIVE: 1 - score, self.positive: score}
         label = self.positive if score >= 0.5 else DetectionLabel.LIVE
-        return DetectionResult(label, probabilities[label], probabilities,
-                               "Решение обученного классификатора по признакам энкодера; "
-                               "оценка не является доказательством подделки")
+        return DetectionResult(
+            label,
+            probabilities[label],
+            probabilities,
+            "Решение обученного классификатора по признакам энкодера; "
+            "оценка не является доказательством подделки",
+        )

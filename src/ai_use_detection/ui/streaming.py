@@ -7,6 +7,9 @@ import cv2
 import numpy as np
 
 from ai_use_detection.application.pipeline import VideoPipeline
+from ai_use_detection.application.quality import assess_audio
+from ai_use_detection.core.domain.detection_result import DetectionResult
+from ai_use_detection.core.domain.labels import DetectionLabel
 from ai_use_detection.core.ports.detection import AudioClassifier
 
 
@@ -75,7 +78,15 @@ class LiveAudioProcessor:
             for converted in self.resampler.resample(frame):
                 self.buffer = np.concatenate((self.buffer, converted.to_ndarray().reshape(-1)))
                 while len(self.buffer) >= 32000:
-                    result = self.classifier.predict(self.buffer[:32000], 16000)
+                    chunk = self.buffer[:32000]
+                    quality = assess_audio(chunk, 16000)
+                    result = (
+                        self.classifier.predict(chunk, 16000)
+                        if quality.usable
+                        else DetectionResult(
+                            DetectionLabel.UNKNOWN, 0, explanation="; ".join(quality.reasons)
+                        )
+                    )
                     self.buffer = self.buffer[32000:]
                     with self.lock:
                         self.result, self.error = result, ""
