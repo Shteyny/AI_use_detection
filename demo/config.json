@@ -1,0 +1,77 @@
+{
+  "audio_checkpoint": "checkpoints/audio-demo-long.pt",
+  "examples": [
+    {
+      "title": "Аудио · LIVE · LA_E_1171007",
+      "path": "data/raw/demo/LA_E_1171007.wav",
+      "truth": "LIVE"
+    },
+    {
+      "title": "Аудио · LIVE · LA_E_1285825",
+      "path": "data/raw/demo/LA_E_1285825.wav",
+      "truth": "LIVE"
+    },
+    {
+      "title": "Аудио · LIVE · LA_E_1320836",
+      "path": "data/raw/demo/LA_E_1320836.wav",
+      "truth": "LIVE"
+    },
+    {
+      "title": "Аудио · TTS · LA_E_1013128",
+      "path": "data/raw/demo/LA_E_1013128.wav",
+      "truth": "TTS"
+    },
+    {
+      "title": "Аудио · TTS · LA_E_1039225",
+      "path": "data/raw/demo/LA_E_1039225.wav",
+      "truth": "TTS"
+    },
+    {
+      "title": "Аудио · TTS · LA_E_1056218",
+      "path": "data/raw/demo/LA_E_1056218.wav",
+      "truth": "TTS"
+    },
+    {
+      "title": "Видео · LIVE · fjem0",
+      "path": "data/raw/demo/fjem0-sa1-real.mp4",
+      "truth": "LIVE"
+    },
+    {
+      "title": "Видео · DEEPFAKE · fjem0",
+      "path": "data/raw/demo/fjem0-sa1-fake.mp4",
+      "truth": "DEEPFAKE"
+    },
+    {
+      "title": "Видео · LIVE · fkms0",
+      "path": "data/raw/demo/fkms0-sa1-real.mp4",
+      "truth": "LIVE"
+    },
+    {
+      "title": "Видео · DEEPFAKE · fkms0",
+      "path": "data/raw/demo/fkms0-sa1-fake.mp4",
+      "truth": "DEEPFAKE"
+    },
+    {
+      "title": "Видео · LIVE · mrjo0",
+      "path": "data/raw/demo/mrjo0-sa1-real.mp4",
+      "truth": "LIVE"
+    },
+    {
+      "title": "Видео · DEEPFAKE · mrjo0",
+      "path": "data/raw/demo/mrjo0-sa1-fake.mp4",
+      "truth": "DEEPFAKE"
+    },
+    {
+      "title": "Видео · LIVE · mstk0",
+      "path": "data/raw/demo/mstk0-sa1-real.mp4",
+      "truth": "LIVE"
+    },
+    {
+      "title": "Видео · DEEPFAKE · mstk0",
+      "path": "data/raw/demo/mstk0-sa1-fake.mp4",
+      "truth": "DEEPFAKE"
+    }
+  ],
+  "video_checkpoint": "checkpoints/video-demo-spatial.pt",
+  "evaluation": "Отложенные подвыборки: audio: test n=600, F1=0.748, recall=0.605, specificity=0.904; video: test n=146, F1=0.718, recall=0.575, specificity=0.973"
+}
