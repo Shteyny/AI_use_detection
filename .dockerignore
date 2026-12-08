@@ -1,0 +1,13 @@
+**
+!backend/
+!backend/app/
+!backend/app/*.py
+!backend/requirements.txt
+!src/
+!src/**
+!ml_engine/
+!ml_engine/*.py
+!demo/
+!demo/config.json
+!pyproject.toml
+**/__pycache__
