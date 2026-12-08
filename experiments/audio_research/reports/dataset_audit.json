@@ -1,0 +1,14 @@
+{
+  "dataset": "ASVspoof train/validation plus available MLAAD-tiny",
+  "revision": "9143e5ea709575ebab6bec52840a1043aada7bb1",
+  "missing_samples": 1,
+  "counts": {
+    "train:0": 1760,
+    "train:1": 1768,
+    "validation:0": 312,
+    "validation:1": 312,
+    "test:1": 80,
+    "test:0": 79
+  },
+  "limitations": "Partial download; English only; four narrators; research use only. ASVspoof test excluded."
+}

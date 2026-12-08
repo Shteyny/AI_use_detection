@@ -1,0 +1,1640 @@
+[
+  {
+    "name": "logistic-all-1e-05",
+    "objective": 0.7321428571428571,
+    "threshold": 0.4944283618090247,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.805,
+        "specificity": 0.94,
+        "f1": 0.8632707774798928
+      },
+      "modern": {
+        "recall": 0.7321428571428571,
+        "specificity": 0.7410714285714286,
+        "f1": 0.7354260089686099
+      }
+    },
+    "seconds": 0.6312058999901637
+  },
+  {
+    "name": "logistic-all-0.0001",
+    "objective": 0.6696428571428571,
+    "threshold": 0.6917372017201494,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.785,
+        "specificity": 0.995,
+        "f1": 0.8770949720670391
+      },
+      "modern": {
+        "recall": 0.6696428571428571,
+        "specificity": 0.7142857142857143,
+        "f1": 0.684931506849315
+      }
+    },
+    "seconds": 0.633337700041011
+  },
+  {
+    "name": "logistic-all-0.001",
+    "objective": 0.6696428571428571,
+    "threshold": 0.8748364865023627,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.81,
+        "specificity": 0.995,
+        "f1": 0.8925619834710744
+      },
+      "modern": {
+        "recall": 0.6964285714285714,
+        "specificity": 0.6696428571428571,
+        "f1": 0.6872246696035242
+      }
+    },
+    "seconds": 0.7544432999566197
+  },
+  {
+    "name": "logistic-all-0.01",
+    "objective": 0.6875,
+    "threshold": 0.9680603105487332,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.815,
+        "specificity": 0.995,
+        "f1": 0.8956043956043956
+      },
+      "modern": {
+        "recall": 0.7321428571428571,
+        "specificity": 0.6875,
+        "f1": 0.7161572052401747
+      }
+    },
+    "seconds": 0.885810500010848
+  },
+  {
+    "name": "logistic-all-0.1",
+    "objective": 0.7321428571428571,
+    "threshold": 0.991701524657123,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.82,
+        "specificity": 0.995,
+        "f1": 0.8986301369863013
+      },
+      "modern": {
+        "recall": 0.7410714285714286,
+        "specificity": 0.7321428571428571,
+        "f1": 0.7377777777777778
+      }
+    },
+    "seconds": 0.9271779999835417
+  },
+  {
+    "name": "logistic-early-1e-05",
+    "objective": 0.7410714285714286,
+    "threshold": 0.47492104446609773,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.825,
+        "specificity": 0.805,
+        "f1": 0.8168316831683168
+      },
+      "modern": {
+        "recall": 0.7410714285714286,
+        "specificity": 0.75,
+        "f1": 0.7443946188340808
+      }
+    },
+    "seconds": 0.14002030005212873
+  },
+  {
+    "name": "logistic-early-0.0001",
+    "objective": 0.6517857142857143,
+    "threshold": 0.5785141838442702,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.79,
+        "specificity": 0.97,
+        "f1": 0.8681318681318682
+      },
+      "modern": {
+        "recall": 0.6517857142857143,
+        "specificity": 0.6607142857142857,
+        "f1": 0.6547085201793722
+      }
+    },
+    "seconds": 0.14498209999874234
+  },
+  {
+    "name": "logistic-early-0.001",
+    "objective": 0.5714285714285714,
+    "threshold": 0.8025027689262577,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.79,
+        "specificity": 0.995,
+        "f1": 0.8802228412256268
+      },
+      "modern": {
+        "recall": 0.5803571428571429,
+        "specificity": 0.5714285714285714,
+        "f1": 0.5777777777777777
+      }
+    },
+    "seconds": 0.1575523999053985
+  },
+  {
+    "name": "logistic-early-0.01",
+    "objective": 0.5982142857142857,
+    "threshold": 0.9560012789640094,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.78,
+        "specificity": 0.99,
+        "f1": 0.8715083798882681
+      },
+      "modern": {
+        "recall": 0.6160714285714286,
+        "specificity": 0.5982142857142857,
+        "f1": 0.6106194690265486
+      }
+    },
+    "seconds": 0.18892420001793653
+  },
+  {
+    "name": "logistic-early-0.1",
+    "objective": 0.5714285714285714,
+    "threshold": 0.9958721719382069,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.745,
+        "specificity": 0.99,
+        "f1": 0.8490028490028491
+      },
+      "modern": {
+        "recall": 0.5892857142857143,
+        "specificity": 0.5714285714285714,
+        "f1": 0.584070796460177
+      }
+    },
+    "seconds": 0.212286000023596
+  },
+  {
+    "name": "logistic-middle-1e-05",
+    "objective": 0.6696428571428571,
+    "threshold": 0.4831401757342848,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.865,
+        "specificity": 0.925,
+        "f1": 0.8917525773195877
+      },
+      "modern": {
+        "recall": 0.6696428571428571,
+        "specificity": 0.6696428571428571,
+        "f1": 0.6696428571428571
+      }
+    },
+    "seconds": 0.1378029000479728
+  },
+  {
+    "name": "logistic-middle-0.0001",
+    "objective": 0.625,
+    "threshold": 0.5843737137124413,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.83,
+        "specificity": 0.99,
+        "f1": 0.9021739130434783
+      },
+      "modern": {
+        "recall": 0.625,
+        "specificity": 0.6428571428571429,
+        "f1": 0.6306306306306306
+      }
+    },
+    "seconds": 0.1422941000200808
+  },
+  {
+    "name": "logistic-middle-0.001",
+    "objective": 0.6071428571428571,
+    "threshold": 0.8187665816570363,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.8,
+        "specificity": 1.0,
+        "f1": 0.8888888888888888
+      },
+      "modern": {
+        "recall": 0.6071428571428571,
+        "specificity": 0.6071428571428571,
+        "f1": 0.6071428571428571
+      }
+    },
+    "seconds": 0.15854259999468923
+  },
+  {
+    "name": "logistic-middle-0.01",
+    "objective": 0.5982142857142857,
+    "threshold": 0.9653881561070073,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.795,
+        "specificity": 1.0,
+        "f1": 0.8857938718662952
+      },
+      "modern": {
+        "recall": 0.6339285714285714,
+        "specificity": 0.5982142857142857,
+        "f1": 0.6228070175438597
+      }
+    },
+    "seconds": 0.1816680000629276
+  },
+  {
+    "name": "logistic-middle-0.1",
+    "objective": 0.5803571428571429,
+    "threshold": 0.9978611324260939,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.76,
+        "specificity": 1.0,
+        "f1": 0.8636363636363636
+      },
+      "modern": {
+        "recall": 0.5803571428571429,
+        "specificity": 0.5982142857142857,
+        "f1": 0.5855855855855856
+      }
+    },
+    "seconds": 0.20018290006555617
+  },
+  {
+    "name": "logistic-last-1e-05",
+    "objective": 0.6428571428571429,
+    "threshold": 0.5,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.7,
+        "specificity": 0.89,
+        "f1": 0.7734806629834254
+      },
+      "modern": {
+        "recall": 0.6428571428571429,
+        "specificity": 0.6696428571428571,
+        "f1": 0.6515837104072398
+      }
+    },
+    "seconds": 0.1439873999916017
+  },
+  {
+    "name": "logistic-last-0.0001",
+    "objective": 0.6428571428571429,
+    "threshold": 0.5038584015390501,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.74,
+        "specificity": 0.9,
+        "f1": 0.8043478260869565
+      },
+      "modern": {
+        "recall": 0.6428571428571429,
+        "specificity": 0.6607142857142857,
+        "f1": 0.6486486486486487
+      }
+    },
+    "seconds": 0.14305509999394417
+  },
+  {
+    "name": "logistic-last-0.001",
+    "objective": 0.6339285714285714,
+    "threshold": 0.5687093684052652,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.785,
+        "specificity": 0.94,
+        "f1": 0.8509485094850948
+      },
+      "modern": {
+        "recall": 0.6607142857142857,
+        "specificity": 0.6339285714285714,
+        "f1": 0.6519823788546255
+      }
+    },
+    "seconds": 0.1582367999944836
+  },
+  {
+    "name": "logistic-last-0.01",
+    "objective": 0.5982142857142857,
+    "threshold": 0.7436036232008506,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.75,
+        "specificity": 0.95,
+        "f1": 0.8333333333333334
+      },
+      "modern": {
+        "recall": 0.5982142857142857,
+        "specificity": 0.5982142857142857,
+        "f1": 0.5982142857142857
+      }
+    },
+    "seconds": 0.17368360003456473
+  },
+  {
+    "name": "logistic-last-0.1",
+    "objective": 0.5535714285714286,
+    "threshold": 0.9323059410693234,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.7,
+        "specificity": 0.965,
+        "f1": 0.8069164265129684
+      },
+      "modern": {
+        "recall": 0.5535714285714286,
+        "specificity": 0.5535714285714286,
+        "f1": 0.5535714285714286
+      }
+    },
+    "seconds": 0.22623060003388673
+  },
+  {
+    "name": "rbf-pca64-gscale-c0.1",
+    "objective": 0.6339285714285714,
+    "threshold": 0.920780855915306,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.775,
+        "specificity": 1.0,
+        "f1": 0.8732394366197183
+      },
+      "modern": {
+        "recall": 0.6428571428571429,
+        "specificity": 0.6339285714285714,
+        "f1": 0.64
+      }
+    },
+    "seconds": 1.6977921999059618
+  },
+  {
+    "name": "rbf-pca64-gscale-c1.0",
+    "objective": 0.5892857142857143,
+    "threshold": 0.9929928999318862,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.735,
+        "specificity": 1.0,
+        "f1": 0.8472622478386167
+      },
+      "modern": {
+        "recall": 0.5892857142857143,
+        "specificity": 0.5892857142857143,
+        "f1": 0.5892857142857143
+      }
+    },
+    "seconds": 1.2555179999908432
+  },
+  {
+    "name": "rbf-pca64-gscale-c10.0",
+    "objective": 0.5357142857142857,
+    "threshold": 0.9958900202102715,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.72,
+        "specificity": 1.0,
+        "f1": 0.8372093023255814
+      },
+      "modern": {
+        "recall": 0.5625,
+        "specificity": 0.5357142857142857,
+        "f1": 0.5550660792951542
+      }
+    },
+    "seconds": 1.2425418000202626
+  },
+  {
+    "name": "rbf-pca64-g0.001-c0.1",
+    "objective": 0.5178571428571429,
+    "threshold": 0.9077727513232163,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.785,
+        "specificity": 1.0,
+        "f1": 0.8795518207282913
+      },
+      "modern": {
+        "recall": 0.5178571428571429,
+        "specificity": 0.5267857142857143,
+        "f1": 0.5201793721973094
+      }
+    },
+    "seconds": 2.171977699967101
+  },
+  {
+    "name": "rbf-pca64-g0.001-c1.0",
+    "objective": 0.49107142857142855,
+    "threshold": 0.9934713480631749,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.67,
+        "specificity": 1.0,
+        "f1": 0.8023952095808383
+      },
+      "modern": {
+        "recall": 0.49107142857142855,
+        "specificity": 0.5714285714285714,
+        "f1": 0.5116279069767442
+      }
+    },
+    "seconds": 2.0968028999632224
+  },
+  {
+    "name": "rbf-pca64-g0.001-c10.0",
+    "objective": 0.49107142857142855,
+    "threshold": 0.9944773056292144,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.67,
+        "specificity": 1.0,
+        "f1": 0.8023952095808383
+      },
+      "modern": {
+        "recall": 0.49107142857142855,
+        "specificity": 0.5178571428571429,
+        "f1": 0.497737556561086
+      }
+    },
+    "seconds": 2.2112374999560416
+  },
+  {
+    "name": "rbf-pca64-g0.01-c0.1",
+    "objective": 0.16,
+    "threshold": 0.4943337542320895,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.165,
+        "specificity": 0.16,
+        "f1": 0.16458852867830423
+      },
+      "modern": {
+        "recall": 0.375,
+        "specificity": 0.8035714285714286,
+        "f1": 0.4772727272727273
+      }
+    },
+    "seconds": 2.481719199917279
+  },
+  {
+    "name": "rbf-pca64-g0.01-c1.0",
+    "objective": 0.0,
+    "threshold": 0.1410107657020556,
+    "validation": {
+      "asvspoof": {
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 0.6666666666666666
+      },
+      "modern": {
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 0.6666666666666666
+      }
+    },
+    "seconds": 2.6189747999887913
+  },
+  {
+    "name": "rbf-pca64-g0.01-c10.0",
+    "objective": 0.0,
+    "threshold": 0.15880891878320458,
+    "validation": {
+      "asvspoof": {
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 0.6666666666666666
+      },
+      "modern": {
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 0.6666666666666666
+      }
+    },
+    "seconds": 2.5498290000250563
+  },
+  {
+    "name": "rbf-pca256-gscale-c0.1",
+    "objective": 0.6607142857142857,
+    "threshold": 0.8897539828712876,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.785,
+        "specificity": 1.0,
+        "f1": 0.8795518207282913
+      },
+      "modern": {
+        "recall": 0.6607142857142857,
+        "specificity": 0.6696428571428571,
+        "f1": 0.6636771300448431
+      }
+    },
+    "seconds": 3.075629199971445
+  },
+  {
+    "name": "rbf-pca256-gscale-c1.0",
+    "objective": 0.625,
+    "threshold": 0.9939119176235583,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.78,
+        "specificity": 1.0,
+        "f1": 0.8764044943820225
+      },
+      "modern": {
+        "recall": 0.625,
+        "specificity": 0.625,
+        "f1": 0.625
+      }
+    },
+    "seconds": 2.3302780999802053
+  },
+  {
+    "name": "rbf-pca256-gscale-c10.0",
+    "objective": 0.6607142857142857,
+    "threshold": 0.9965986096155002,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.775,
+        "specificity": 1.0,
+        "f1": 0.8732394366197183
+      },
+      "modern": {
+        "recall": 0.6696428571428571,
+        "specificity": 0.6607142857142857,
+        "f1": 0.6666666666666666
+      }
+    },
+    "seconds": 2.330545299919322
+  },
+  {
+    "name": "rbf-pca256-g0.001-c0.1",
+    "objective": 0.5535714285714286,
+    "threshold": 0.5149933452050663,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.825,
+        "specificity": 0.95,
+        "f1": 0.88
+      },
+      "modern": {
+        "recall": 0.5535714285714286,
+        "specificity": 0.5803571428571429,
+        "f1": 0.5610859728506787
+      }
+    },
+    "seconds": 3.9814924000529572
+  },
+  {
+    "name": "rbf-pca256-g0.001-c1.0",
+    "objective": 0.5089285714285714,
+    "threshold": 0.9601963348680707,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.785,
+        "specificity": 1.0,
+        "f1": 0.8795518207282913
+      },
+      "modern": {
+        "recall": 0.5089285714285714,
+        "specificity": 0.5178571428571429,
+        "f1": 0.5112107623318386
+      }
+    },
+    "seconds": 4.162907299934886
+  },
+  {
+    "name": "rbf-pca256-g0.001-c10.0",
+    "objective": 0.5089285714285714,
+    "threshold": 0.9681416556126506,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.775,
+        "specificity": 1.0,
+        "f1": 0.8732394366197183
+      },
+      "modern": {
+        "recall": 0.5089285714285714,
+        "specificity": 0.5267857142857143,
+        "f1": 0.5135135135135135
+      }
+    },
+    "seconds": 4.095966699998826
+  },
+  {
+    "name": "rbf-pca256-g0.01-c0.1",
+    "objective": 0.15,
+    "threshold": 0.4943250951573538,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.15,
+        "specificity": 0.15,
+        "f1": 0.15
+      },
+      "modern": {
+        "recall": 0.6964285714285714,
+        "specificity": 0.5178571428571429,
+        "f1": 0.639344262295082
+      }
+    },
+    "seconds": 4.086487799999304
+  },
+  {
+    "name": "rbf-pca256-g0.01-c1.0",
+    "objective": 0.0,
+    "threshold": 0.05975728311294597,
+    "validation": {
+      "asvspoof": {
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 0.6666666666666666
+      },
+      "modern": {
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 0.6666666666666666
+      }
+    },
+    "seconds": 4.226229200023226
+  },
+  {
+    "name": "rbf-pca256-g0.01-c10.0",
+    "objective": 0.0,
+    "threshold": 0.006830007598563092,
+    "validation": {
+      "asvspoof": {
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 0.6666666666666666
+      },
+      "modern": {
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 0.6666666666666666
+      }
+    },
+    "seconds": 4.16055339993909
+  },
+  {
+    "name": "extratrees-leaf2",
+    "objective": 0.5714285714285714,
+    "threshold": 0.6073969419295677,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.81,
+        "specificity": 1.0,
+        "f1": 0.8950276243093923
+      },
+      "modern": {
+        "recall": 0.5714285714285714,
+        "specificity": 0.5892857142857143,
+        "f1": 0.5765765765765766
+      }
+    },
+    "seconds": 18.20924679993186
+  },
+  {
+    "name": "extratrees-leaf8",
+    "objective": 0.5803571428571429,
+    "threshold": 0.599256222685483,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.8,
+        "specificity": 1.0,
+        "f1": 0.8888888888888888
+      },
+      "modern": {
+        "recall": 0.5803571428571429,
+        "specificity": 0.6160714285714286,
+        "f1": 0.5909090909090909
+      }
+    },
+    "seconds": 15.1340870000422
+  },
+  {
+    "name": "extratrees-leaf24",
+    "objective": 0.5982142857142857,
+    "threshold": 0.5659682979376612,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.805,
+        "specificity": 0.995,
+        "f1": 0.8895027624309392
+      },
+      "modern": {
+        "recall": 0.5982142857142857,
+        "specificity": 0.6160714285714286,
+        "f1": 0.6036036036036037
+      }
+    },
+    "seconds": 12.86781870003324
+  },
+  {
+    "name": "ablation-layer0-mean-C1e-06",
+    "objective": 0.67,
+    "threshold": 0.49790878012469963,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.86,
+        "specificity": 0.67,
+        "f1": 0.7853881278538812
+      },
+      "modern": {
+        "recall": 0.7053571428571429,
+        "specificity": 0.9017857142857143,
+        "f1": 0.7821782178217822
+      }
+    },
+    "seconds": 0.1777563999639824
+  },
+  {
+    "name": "ablation-layer0-mean-C1e-05",
+    "objective": 0.7142857142857143,
+    "threshold": 0.4810675572611976,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.85,
+        "specificity": 0.75,
+        "f1": 0.8095238095238095
+      },
+      "modern": {
+        "recall": 0.7142857142857143,
+        "specificity": 0.8125,
+        "f1": 0.7511737089201878
+      }
+    },
+    "seconds": 0.10359600000083447
+  },
+  {
+    "name": "ablation-layer0-mean-C0.0001",
+    "objective": 0.6428571428571429,
+    "threshold": 0.5229612275876215,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.795,
+        "specificity": 0.935,
+        "f1": 0.8548387096774194
+      },
+      "modern": {
+        "recall": 0.6428571428571429,
+        "specificity": 0.6696428571428571,
+        "f1": 0.6515837104072398
+      }
+    },
+    "seconds": 0.10249680001288652
+  },
+  {
+    "name": "ablation-layer0-mean-C0.001",
+    "objective": 0.6160714285714286,
+    "threshold": 0.7443988266102547,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.77,
+        "specificity": 0.99,
+        "f1": 0.8651685393258427
+      },
+      "modern": {
+        "recall": 0.6160714285714286,
+        "specificity": 0.6160714285714286,
+        "f1": 0.6160714285714286
+      }
+    },
+    "seconds": 0.11510699999053031
+  },
+  {
+    "name": "ablation-layer0-mean-C0.01",
+    "objective": 0.6160714285714286,
+    "threshold": 0.9371035617038788,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.765,
+        "specificity": 1.0,
+        "f1": 0.8668555240793201
+      },
+      "modern": {
+        "recall": 0.6160714285714286,
+        "specificity": 0.6160714285714286,
+        "f1": 0.6160714285714286
+      }
+    },
+    "seconds": 0.1291944000404328
+  },
+  {
+    "name": "ablation-layer0-std-C1e-06",
+    "objective": 0.61,
+    "threshold": 0.49846045722819704,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.795,
+        "specificity": 0.61,
+        "f1": 0.7276887871853547
+      },
+      "modern": {
+        "recall": 0.6160714285714286,
+        "specificity": 0.7232142857142857,
+        "f1": 0.6509433962264151
+      }
+    },
+    "seconds": 0.10410160000901669
+  },
+  {
+    "name": "ablation-layer0-std-C1e-05",
+    "objective": 0.6339285714285714,
+    "threshold": 0.48685332377299667,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.795,
+        "specificity": 0.805,
+        "f1": 0.7989949748743719
+      },
+      "modern": {
+        "recall": 0.6339285714285714,
+        "specificity": 0.6696428571428571,
+        "f1": 0.6454545454545455
+      }
+    },
+    "seconds": 0.11281789990607649
+  },
+  {
+    "name": "ablation-layer0-std-C0.0001",
+    "objective": 0.6160714285714286,
+    "threshold": 0.5191091398771217,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.81,
+        "specificity": 0.96,
+        "f1": 0.8756756756756757
+      },
+      "modern": {
+        "recall": 0.6160714285714286,
+        "specificity": 0.625,
+        "f1": 0.6188340807174888
+      }
+    },
+    "seconds": 0.12798990006558597
+  },
+  {
+    "name": "ablation-layer0-std-C0.001",
+    "objective": 0.5357142857142857,
+    "threshold": 0.6925770448937411,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.815,
+        "specificity": 0.99,
+        "f1": 0.8931506849315068
+      },
+      "modern": {
+        "recall": 0.5446428571428571,
+        "specificity": 0.5357142857142857,
+        "f1": 0.5422222222222223
+      }
+    },
+    "seconds": 0.11248429992701858
+  },
+  {
+    "name": "ablation-layer0-std-C0.01",
+    "objective": 0.5446428571428571,
+    "threshold": 0.868041699082145,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.82,
+        "specificity": 0.975,
+        "f1": 0.8888888888888888
+      },
+      "modern": {
+        "recall": 0.5446428571428571,
+        "specificity": 0.5446428571428571,
+        "f1": 0.5446428571428571
+      }
+    },
+    "seconds": 0.11375839996617287
+  },
+  {
+    "name": "ablation-layer1-mean-C1e-06",
+    "objective": 0.6517857142857143,
+    "threshold": 0.49835613813515883,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.88,
+        "specificity": 0.86,
+        "f1": 0.8712871287128713
+      },
+      "modern": {
+        "recall": 0.6517857142857143,
+        "specificity": 0.6607142857142857,
+        "f1": 0.6547085201793722
+      }
+    },
+    "seconds": 0.1214509999845177
+  },
+  {
+    "name": "ablation-layer1-mean-C1e-05",
+    "objective": 0.6428571428571429,
+    "threshold": 0.48697582725589866,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.865,
+        "specificity": 0.895,
+        "f1": 0.8781725888324873
+      },
+      "modern": {
+        "recall": 0.6428571428571429,
+        "specificity": 0.6428571428571429,
+        "f1": 0.6428571428571429
+      }
+    },
+    "seconds": 0.12329590006265789
+  },
+  {
+    "name": "ablation-layer1-mean-C0.0001",
+    "objective": 0.5892857142857143,
+    "threshold": 0.5545685111708629,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.845,
+        "specificity": 0.99,
+        "f1": 0.9110512129380054
+      },
+      "modern": {
+        "recall": 0.5982142857142857,
+        "specificity": 0.5892857142857143,
+        "f1": 0.5955555555555555
+      }
+    },
+    "seconds": 0.14654119999613613
+  },
+  {
+    "name": "ablation-layer1-mean-C0.001",
+    "objective": 0.5535714285714286,
+    "threshold": 0.8183058207416807,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.81,
+        "specificity": 1.0,
+        "f1": 0.8950276243093923
+      },
+      "modern": {
+        "recall": 0.5625,
+        "specificity": 0.5535714285714286,
+        "f1": 0.56
+      }
+    },
+    "seconds": 0.16383740003220737
+  },
+  {
+    "name": "ablation-layer1-mean-C0.01",
+    "objective": 0.5535714285714286,
+    "threshold": 0.966136330230781,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.785,
+        "specificity": 1.0,
+        "f1": 0.8795518207282913
+      },
+      "modern": {
+        "recall": 0.5535714285714286,
+        "specificity": 0.5625,
+        "f1": 0.5560538116591929
+      }
+    },
+    "seconds": 0.14046649995725602
+  },
+  {
+    "name": "ablation-layer1-std-C1e-06",
+    "objective": 0.6071428571428571,
+    "threshold": 0.49823924387379204,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.795,
+        "specificity": 0.715,
+        "f1": 0.7644230769230769
+      },
+      "modern": {
+        "recall": 0.6071428571428571,
+        "specificity": 0.6071428571428571,
+        "f1": 0.6071428571428571
+      }
+    },
+    "seconds": 0.10293559997808188
+  },
+  {
+    "name": "ablation-layer1-std-C1e-05",
+    "objective": 0.625,
+    "threshold": 0.4845070926160748,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.82,
+        "specificity": 0.825,
+        "f1": 0.8220551378446115
+      },
+      "modern": {
+        "recall": 0.6339285714285714,
+        "specificity": 0.625,
+        "f1": 0.6311111111111111
+      }
+    },
+    "seconds": 0.12153379991650581
+  },
+  {
+    "name": "ablation-layer1-std-C0.0001",
+    "objective": 0.7232142857142857,
+    "threshold": 0.49294305502410246,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.82,
+        "specificity": 0.935,
+        "f1": 0.870026525198939
+      },
+      "modern": {
+        "recall": 0.7232142857142857,
+        "specificity": 0.7410714285714286,
+        "f1": 0.7297297297297297
+      }
+    },
+    "seconds": 0.10394170007202774
+  },
+  {
+    "name": "ablation-layer1-std-C0.001",
+    "objective": 0.6964285714285714,
+    "threshold": 0.638367030620535,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.8,
+        "specificity": 0.98,
+        "f1": 0.8791208791208791
+      },
+      "modern": {
+        "recall": 0.6964285714285714,
+        "specificity": 0.7053571428571429,
+        "f1": 0.6995515695067265
+      }
+    },
+    "seconds": 0.10674499999731779
+  },
+  {
+    "name": "ablation-layer1-std-C0.01",
+    "objective": 0.6339285714285714,
+    "threshold": 0.8257421363110629,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.795,
+        "specificity": 0.975,
+        "f1": 0.8736263736263736
+      },
+      "modern": {
+        "recall": 0.6517857142857143,
+        "specificity": 0.6339285714285714,
+        "f1": 0.6460176991150443
+      }
+    },
+    "seconds": 0.11710480006877333
+  },
+  {
+    "name": "ablation-layer2-mean-C1e-06",
+    "objective": 0.7678571428571429,
+    "threshold": 0.4987498512804269,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.945,
+        "specificity": 0.805,
+        "f1": 0.883177570093458
+      },
+      "modern": {
+        "recall": 0.7946428571428571,
+        "specificity": 0.7678571428571429,
+        "f1": 0.7841409691629956
+      }
+    },
+    "seconds": 0.09897089994046837
+  },
+  {
+    "name": "ablation-layer2-mean-C1e-05",
+    "objective": 0.7678571428571429,
+    "threshold": 0.4867891989914705,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.92,
+        "specificity": 0.875,
+        "f1": 0.8997555012224939
+      },
+      "modern": {
+        "recall": 0.7678571428571429,
+        "specificity": 0.7678571428571429,
+        "f1": 0.7678571428571429
+      }
+    },
+    "seconds": 0.11028090002946556
+  },
+  {
+    "name": "ablation-layer2-mean-C0.0001",
+    "objective": 0.7142857142857143,
+    "threshold": 0.5121347675750143,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.87,
+        "specificity": 0.97,
+        "f1": 0.9157894736842105
+      },
+      "modern": {
+        "recall": 0.7142857142857143,
+        "specificity": 0.7321428571428571,
+        "f1": 0.7207207207207207
+      }
+    },
+    "seconds": 0.09682360000442713
+  },
+  {
+    "name": "ablation-layer2-mean-C0.001",
+    "objective": 0.6160714285714286,
+    "threshold": 0.7210653606651384,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.82,
+        "specificity": 1.0,
+        "f1": 0.9010989010989011
+      },
+      "modern": {
+        "recall": 0.6339285714285714,
+        "specificity": 0.6160714285714286,
+        "f1": 0.6283185840707964
+      }
+    },
+    "seconds": 0.103450300055556
+  },
+  {
+    "name": "ablation-layer2-mean-C0.01",
+    "objective": 0.6160714285714286,
+    "threshold": 0.9169415571098543,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.8,
+        "specificity": 0.995,
+        "f1": 0.8864265927977839
+      },
+      "modern": {
+        "recall": 0.6160714285714286,
+        "specificity": 0.625,
+        "f1": 0.6188340807174888
+      }
+    },
+    "seconds": 0.11573399999178946
+  },
+  {
+    "name": "ablation-layer2-std-C1e-06",
+    "objective": 0.5535714285714286,
+    "threshold": 0.49941256002967394,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.825,
+        "specificity": 0.555,
+        "f1": 0.7268722466960352
+      },
+      "modern": {
+        "recall": 0.5535714285714286,
+        "specificity": 0.7589285714285714,
+        "f1": 0.6169154228855721
+      }
+    },
+    "seconds": 0.09866829996462911
+  },
+  {
+    "name": "ablation-layer2-std-C1e-05",
+    "objective": 0.6339285714285714,
+    "threshold": 0.4868460985272011,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.85,
+        "specificity": 0.635,
+        "f1": 0.7674943566591422
+      },
+      "modern": {
+        "recall": 0.6339285714285714,
+        "specificity": 0.7410714285714286,
+        "f1": 0.6698113207547169
+      }
+    },
+    "seconds": 0.09836280008312315
+  },
+  {
+    "name": "ablation-layer2-std-C0.0001",
+    "objective": 0.7053571428571429,
+    "threshold": 0.4799077655928591,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.825,
+        "specificity": 0.83,
+        "f1": 0.8270676691729323
+      },
+      "modern": {
+        "recall": 0.7410714285714286,
+        "specificity": 0.7053571428571429,
+        "f1": 0.7280701754385965
+      }
+    },
+    "seconds": 0.09463439998216927
+  },
+  {
+    "name": "ablation-layer2-std-C0.001",
+    "objective": 0.7053571428571429,
+    "threshold": 0.5622157229139626,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.8,
+        "specificity": 0.92,
+        "f1": 0.851063829787234
+      },
+      "modern": {
+        "recall": 0.7053571428571429,
+        "specificity": 0.7142857142857143,
+        "f1": 0.7085201793721974
+      }
+    },
+    "seconds": 0.1058014000300318
+  },
+  {
+    "name": "ablation-layer2-std-C0.01",
+    "objective": 0.6785714285714286,
+    "threshold": 0.7138516552456365,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.78,
+        "specificity": 0.97,
+        "f1": 0.861878453038674
+      },
+      "modern": {
+        "recall": 0.6875,
+        "specificity": 0.6785714285714286,
+        "f1": 0.6844444444444444
+      }
+    },
+    "seconds": 0.1073270000051707
+  },
+  {
+    "name": "ablation-layer3-mean-C1e-06",
+    "objective": 0.6517857142857143,
+    "threshold": 0.4995816849289441,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.685,
+        "specificity": 0.86,
+        "f1": 0.7506849315068493
+      },
+      "modern": {
+        "recall": 0.6607142857142857,
+        "specificity": 0.6517857142857143,
+        "f1": 0.6577777777777778
+      }
+    },
+    "seconds": 0.0989508000202477
+  },
+  {
+    "name": "ablation-layer3-mean-C1e-05",
+    "objective": 0.6607142857142857,
+    "threshold": 0.4942188525100529,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.7,
+        "specificity": 0.88,
+        "f1": 0.7692307692307693
+      },
+      "modern": {
+        "recall": 0.6607142857142857,
+        "specificity": 0.6696428571428571,
+        "f1": 0.6636771300448431
+      }
+    },
+    "seconds": 0.09657569997943938
+  },
+  {
+    "name": "ablation-layer3-mean-C0.0001",
+    "objective": 0.6339285714285714,
+    "threshold": 0.49003531561805574,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.735,
+        "specificity": 0.895,
+        "f1": 0.7989130434782609
+      },
+      "modern": {
+        "recall": 0.6696428571428571,
+        "specificity": 0.6339285714285714,
+        "f1": 0.6578947368421053
+      }
+    },
+    "seconds": 0.09365990001242608
+  },
+  {
+    "name": "ablation-layer3-mean-C0.001",
+    "objective": 0.625,
+    "threshold": 0.5505560900758188,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.75,
+        "specificity": 0.94,
+        "f1": 0.8287292817679558
+      },
+      "modern": {
+        "recall": 0.6607142857142857,
+        "specificity": 0.625,
+        "f1": 0.6491228070175439
+      }
+    },
+    "seconds": 0.10447050002403557
+  },
+  {
+    "name": "ablation-layer3-mean-C0.01",
+    "objective": 0.5982142857142857,
+    "threshold": 0.7183061203859455,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.74,
+        "specificity": 0.96,
+        "f1": 0.8314606741573034
+      },
+      "modern": {
+        "recall": 0.6339285714285714,
+        "specificity": 0.5982142857142857,
+        "f1": 0.6228070175438597
+      }
+    },
+    "seconds": 0.1130648999242112
+  },
+  {
+    "name": "ablation-layer3-std-C1e-06",
+    "objective": 0.56,
+    "threshold": 0.501877175169036,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.56,
+        "specificity": 0.91,
+        "f1": 0.6787878787878788
+      },
+      "modern": {
+        "recall": 0.5803571428571429,
+        "specificity": 0.625,
+        "f1": 0.593607305936073
+      }
+    },
+    "seconds": 0.10770279995631427
+  },
+  {
+    "name": "ablation-layer3-std-C1e-05",
+    "objective": 0.5892857142857143,
+    "threshold": 0.5064781970110237,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.595,
+        "specificity": 0.905,
+        "f1": 0.7041420118343196
+      },
+      "modern": {
+        "recall": 0.5892857142857143,
+        "specificity": 0.5892857142857143,
+        "f1": 0.5892857142857143
+      }
+    },
+    "seconds": 0.09740830003283918
+  },
+  {
+    "name": "ablation-layer3-std-C0.0001",
+    "objective": 0.6339285714285714,
+    "threshold": 0.5137773624572752,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.715,
+        "specificity": 0.91,
+        "f1": 0.7922437673130194
+      },
+      "modern": {
+        "recall": 0.6339285714285714,
+        "specificity": 0.6428571428571429,
+        "f1": 0.6367713004484304
+      }
+    },
+    "seconds": 0.0942835999885574
+  },
+  {
+    "name": "ablation-layer3-std-C0.001",
+    "objective": 0.6071428571428571,
+    "threshold": 0.5163631195724242,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.745,
+        "specificity": 0.895,
+        "f1": 0.8054054054054054
+      },
+      "modern": {
+        "recall": 0.625,
+        "specificity": 0.6071428571428571,
+        "f1": 0.6194690265486725
+      }
+    },
+    "seconds": 0.09949649998452514
+  },
+  {
+    "name": "ablation-layer3-std-C0.01",
+    "objective": 0.5803571428571429,
+    "threshold": 0.6007997427270427,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.75,
+        "specificity": 0.89,
+        "f1": 0.8064516129032258
+      },
+      "modern": {
+        "recall": 0.5803571428571429,
+        "specificity": 0.6071428571428571,
+        "f1": 0.5882352941176471
+      }
+    },
+    "seconds": 0.11151459999382496
+  },
+  {
+    "name": "ablation-all-mean-C1e-06",
+    "objective": 0.75,
+    "threshold": 0.4932572280719182,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.86,
+        "specificity": 0.845,
+        "f1": 0.8535980148883374
+      },
+      "modern": {
+        "recall": 0.75,
+        "specificity": 0.8035714285714286,
+        "f1": 0.7706422018348624
+      }
+    },
+    "seconds": 0.30892979993950576
+  },
+  {
+    "name": "ablation-all-mean-C1e-05",
+    "objective": 0.7232142857142857,
+    "threshold": 0.48959664873028047,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.835,
+        "specificity": 0.945,
+        "f1": 0.8835978835978836
+      },
+      "modern": {
+        "recall": 0.7232142857142857,
+        "specificity": 0.75,
+        "f1": 0.7330316742081447
+      }
+    },
+    "seconds": 0.32962259999476373
+  },
+  {
+    "name": "ablation-all-mean-C0.0001",
+    "objective": 0.6696428571428571,
+    "threshold": 0.6489890993103272,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.785,
+        "specificity": 0.995,
+        "f1": 0.8770949720670391
+      },
+      "modern": {
+        "recall": 0.6696428571428571,
+        "specificity": 0.6875,
+        "f1": 0.6756756756756757
+      }
+    },
+    "seconds": 0.3181249999906868
+  },
+  {
+    "name": "ablation-all-mean-C0.001",
+    "objective": 0.6517857142857143,
+    "threshold": 0.8741715918342355,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.795,
+        "specificity": 1.0,
+        "f1": 0.8857938718662952
+      },
+      "modern": {
+        "recall": 0.6607142857142857,
+        "specificity": 0.6517857142857143,
+        "f1": 0.6577777777777778
+      }
+    },
+    "seconds": 0.37683810002636164
+  },
+  {
+    "name": "ablation-all-mean-C0.01",
+    "objective": 0.6339285714285714,
+    "threshold": 0.9774395501751089,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.805,
+        "specificity": 1.0,
+        "f1": 0.8919667590027701
+      },
+      "modern": {
+        "recall": 0.6517857142857143,
+        "specificity": 0.6339285714285714,
+        "f1": 0.6460176991150443
+      }
+    },
+    "seconds": 0.482089800061658
+  },
+  {
+    "name": "ablation-all-std-C1e-06",
+    "objective": 0.6785714285714286,
+    "threshold": 0.4932153944370271,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.81,
+        "specificity": 0.72,
+        "f1": 0.7751196172248804
+      },
+      "modern": {
+        "recall": 0.6875,
+        "specificity": 0.6785714285714286,
+        "f1": 0.6844444444444444
+      }
+    },
+    "seconds": 0.30289900000207126
+  },
+  {
+    "name": "ablation-all-std-C1e-05",
+    "objective": 0.6964285714285714,
+    "threshold": 0.48202610826641196,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.805,
+        "specificity": 0.895,
+        "f1": 0.8429319371727748
+      },
+      "modern": {
+        "recall": 0.7142857142857143,
+        "specificity": 0.6964285714285714,
+        "f1": 0.7079646017699115
+      }
+    },
+    "seconds": 0.3471636000322178
+  },
+  {
+    "name": "ablation-all-std-C0.0001",
+    "objective": 0.6875,
+    "threshold": 0.540395391009965,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.795,
+        "specificity": 0.96,
+        "f1": 0.8664850136239782
+      },
+      "modern": {
+        "recall": 0.7321428571428571,
+        "specificity": 0.6875,
+        "f1": 0.7161572052401747
+      }
+    },
+    "seconds": 0.308584300102666
+  },
+  {
+    "name": "ablation-all-std-C0.001",
+    "objective": 0.6607142857142857,
+    "threshold": 0.7576152713162281,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.815,
+        "specificity": 0.99,
+        "f1": 0.8931506849315068
+      },
+      "modern": {
+        "recall": 0.6607142857142857,
+        "specificity": 0.6785714285714286,
+        "f1": 0.6666666666666666
+      }
+    },
+    "seconds": 0.38394440000411123
+  },
+  {
+    "name": "ablation-all-std-C0.01",
+    "objective": 0.6875,
+    "threshold": 0.9003518649991848,
+    "validation": {
+      "asvspoof": {
+        "recall": 0.81,
+        "specificity": 0.995,
+        "f1": 0.8925619834710744
+      },
+      "modern": {
+        "recall": 0.6875,
+        "specificity": 0.6875,
+        "f1": 0.6875
+      }
+    },
+    "seconds": 0.45282469992525876
+  }
+]

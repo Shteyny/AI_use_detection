@@ -1,0 +1,6 @@
+{
+  "samples": 624,
+  "passed": true,
+  "max_absolute_score_error": 2.4256924247012535e-10,
+  "checkpoint_sha256": "db43f7e3d346a0788dee70ebef173715ed0190ba7b95950697d3d1798d49672f"
+}

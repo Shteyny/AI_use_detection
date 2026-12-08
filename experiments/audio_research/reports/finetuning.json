@@ -1,0 +1,279 @@
+{
+  "finetune": {
+    "layers": 2,
+    "encoder_lr": 1e-05,
+    "head_lr": 0.0003,
+    "augmentation": false,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.43831617654092153,
+        "objective": 0.6428571428571429,
+        "threshold": 0.8444447612762451,
+        "validation": {
+          "asvspoof": {
+            "recall": 0.79,
+            "specificity": 0.985,
+            "f1": 0.8753462603878116
+          },
+          "modern": {
+            "recall": 0.6607142857142857,
+            "specificity": 0.6428571428571429,
+            "f1": 0.6548672566371682
+          }
+        },
+        "seconds": 28.114794199937023
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.2780275324231275,
+        "objective": 0.6517857142857143,
+        "threshold": 0.9147091513872146,
+        "validation": {
+          "asvspoof": {
+            "recall": 0.78,
+            "specificity": 0.995,
+            "f1": 0.8739495798319328
+          },
+          "modern": {
+            "recall": 0.6517857142857143,
+            "specificity": 0.6607142857142857,
+            "f1": 0.6547085201793722
+          }
+        },
+        "seconds": 25.28714150004089
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.18100328506782937,
+        "objective": 0.6517857142857143,
+        "threshold": 0.8927728295326234,
+        "validation": {
+          "asvspoof": {
+            "recall": 0.78,
+            "specificity": 0.995,
+            "f1": 0.8739495798319328
+          },
+          "modern": {
+            "recall": 0.6517857142857143,
+            "specificity": 0.6875,
+            "f1": 0.6636363636363637
+          }
+        },
+        "seconds": 25.67246220004745
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.12629153548330416,
+        "objective": 0.6517857142857143,
+        "threshold": 0.9645689392089843,
+        "validation": {
+          "asvspoof": {
+            "recall": 0.77,
+            "specificity": 0.995,
+            "f1": 0.8676056338028169
+          },
+          "modern": {
+            "recall": 0.6607142857142857,
+            "specificity": 0.6517857142857143,
+            "f1": 0.6577777777777778
+          }
+        },
+        "seconds": 25.57341230008751
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.09751428861689619,
+        "objective": 0.6517857142857143,
+        "threshold": 0.9965404677391052,
+        "validation": {
+          "asvspoof": {
+            "recall": 0.77,
+            "specificity": 0.995,
+            "f1": 0.8676056338028169
+          },
+          "modern": {
+            "recall": 0.6607142857142857,
+            "specificity": 0.6517857142857143,
+            "f1": 0.6577777777777778
+          }
+        },
+        "seconds": 25.75393210002221
+      }
+    ],
+    "checkpoint_sha256": "4da92cb6206a551eabb46669846963af4e2ada8579719186c276eacf4f00cbd2",
+    "checkpoint_bytes": 63064665
+  },
+  "finetune_augmented": {
+    "layers": 6,
+    "encoder_lr": 3e-06,
+    "head_lr": 0.0001,
+    "augmentation": true,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.5445516691405892,
+        "objective": 0.6517857142857143,
+        "threshold": 0.7127282571792602,
+        "validation": {
+          "asvspoof": {
+            "recall": 0.83,
+            "specificity": 0.885,
+            "f1": 0.8534704370179949
+          },
+          "modern": {
+            "recall": 0.6517857142857143,
+            "specificity": 0.6607142857142857,
+            "f1": 0.6547085201793722
+          }
+        },
+        "seconds": 44.37737310002558
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.36559849773489295,
+        "objective": 0.6160714285714286,
+        "threshold": 0.7842257142066956,
+        "validation": {
+          "asvspoof": {
+            "recall": 0.79,
+            "specificity": 0.955,
+            "f1": 0.8610354223433242
+          },
+          "modern": {
+            "recall": 0.6160714285714286,
+            "specificity": 0.6517857142857143,
+            "f1": 0.6272727272727273
+          }
+        },
+        "seconds": 44.032517199986614
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.2887572611945041,
+        "objective": 0.6339285714285714,
+        "threshold": 0.7156743764877319,
+        "validation": {
+          "asvspoof": {
+            "recall": 0.785,
+            "specificity": 0.97,
+            "f1": 0.8650137741046832
+          },
+          "modern": {
+            "recall": 0.6339285714285714,
+            "specificity": 0.6339285714285714,
+            "f1": 0.6339285714285714
+          }
+        },
+        "seconds": 41.32968140009325
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.2297745904731596,
+        "objective": 0.6160714285714286,
+        "threshold": 0.9322857165336609,
+        "validation": {
+          "asvspoof": {
+            "recall": 0.775,
+            "specificity": 0.97,
+            "f1": 0.8587257617728532
+          },
+          "modern": {
+            "recall": 0.6339285714285714,
+            "specificity": 0.6160714285714286,
+            "f1": 0.6283185840707964
+          }
+        },
+        "seconds": 41.17061100003775
+      }
+    ],
+    "checkpoint_sha256": "a69f0dff2a1f456c12df225222f72608dd14cd4d546fc4146651e17b2ae5f85f",
+    "checkpoint_bytes": 176504005
+  },
+  "finetune_full": {
+    "layers": 12,
+    "encoder_lr": 3e-06,
+    "head_lr": 0.0001,
+    "augmentation": true,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.4919753380303531,
+        "objective": 0.6517857142857143,
+        "threshold": 0.562228102684021,
+        "validation": {
+          "asvspoof": {
+            "recall": 0.835,
+            "specificity": 0.905,
+            "f1": 0.8652849740932642
+          },
+          "modern": {
+            "recall": 0.6696428571428571,
+            "specificity": 0.6517857142857143,
+            "f1": 0.6637168141592921
+          }
+        },
+        "seconds": 61.47587829991244
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.23498971683753334,
+        "objective": 0.6339285714285714,
+        "threshold": 0.9692514663934708,
+        "validation": {
+          "asvspoof": {
+            "recall": 0.82,
+            "specificity": 0.985,
+            "f1": 0.8937329700272479
+          },
+          "modern": {
+            "recall": 0.6339285714285714,
+            "specificity": 0.6428571428571429,
+            "f1": 0.6367713004484304
+          }
+        },
+        "seconds": 60.048788699903525
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.16427167072826557,
+        "objective": 0.5357142857142857,
+        "threshold": 0.9975176566839218,
+        "validation": {
+          "asvspoof": {
+            "recall": 0.785,
+            "specificity": 0.995,
+            "f1": 0.8770949720670391
+          },
+          "modern": {
+            "recall": 0.5535714285714286,
+            "specificity": 0.5357142857142857,
+            "f1": 0.5486725663716814
+          }
+        },
+        "seconds": 58.23000660003163
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.12388796564270145,
+        "objective": 0.5535714285714286,
+        "threshold": 0.9952343678474427,
+        "validation": {
+          "asvspoof": {
+            "recall": 0.775,
+            "specificity": 0.995,
+            "f1": 0.8707865168539326
+          },
+          "modern": {
+            "recall": 0.5535714285714286,
+            "specificity": 0.5535714285714286,
+            "f1": 0.5535714285714286
+          }
+        },
+        "seconds": 57.68639509996865
+      }
+    ],
+    "checkpoint_sha256": "9de35b6ad693f9a191fb684f0c5e85e7015cff8ff303d4a6466511484124e18f",
+    "checkpoint_bytes": 346678878
+  }
+}
