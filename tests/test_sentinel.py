@@ -43,3 +43,31 @@ def test_auto_cpu_mock(monkeypatch):
     for factory in (transformers.AutoFeatureExtractor, transformers.AutoModel):
         monkeypatch.setattr(factory, "from_pretrained", lambda *a, **kw: MockEncoder())
     assert SpeechEncoder("mock").device.type == "cpu"
+
+
+def test_expanded_uses_saved_threshold_with_mock_encoder(monkeypatch):
+    import numpy as np
+
+    from ai_use_detection.core.domain.labels import DetectionLabel
+    from ml_engine import expanded_audio
+
+    sample = np.zeros(32000, dtype=np.float32)
+
+    class MockEncoder:
+        def encode(self, batch):
+            assert batch[0] is sample
+            return features
+
+    monkeypatch.setattr(expanded_audio, "SpeechEncoder", lambda *args: MockEncoder())
+    detector = expanded_audio.ExpandedAudioClassifier(
+        m.ROOT / "experiments/audio_expansion/selected_head.npz", m.ROOT, "cpu"
+    )
+    head = detector.head
+    features = np.zeros((1, head.feature_dim))
+    for score, expected in [(0.75, DetectionLabel.LIVE), (0.90, DetectionLabel.TTS)]:
+        logit = np.log(score / (1 - score))
+        standardized = (logit - head.intercept) * head.coef / (head.coef @ head.coef)
+        features[0, head.columns] = head.mean + head.scale * standardized
+        result = detector.predict(sample, 16000)
+        assert result.label == expected
+        assert result.probabilities[DetectionLabel.TTS] == pytest.approx(score)

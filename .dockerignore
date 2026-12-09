@@ -11,3 +11,10 @@
 !demo/config.json
 !pyproject.toml
 **/__pycache__
+!scripts/
+!scripts/prepare_wavlm.py
+!experiments/
+!experiments/audio_research/
+!experiments/audio_research/experimental_head.py
+!experiments/audio_expansion/
+!experiments/audio_expansion/selected_head.npz

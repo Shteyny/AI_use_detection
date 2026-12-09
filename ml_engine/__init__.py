@@ -9,6 +9,7 @@ import av
 from ai_use_detection.application.audio_analysis import analyze_audio
 from ai_use_detection.application.reporting import video_report
 from ai_use_detection.audio.media import read_media_audio
+from scripts.prepare_wavlm import FILES, encoder_dir
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT / "demo/config.json").read_text(encoding="utf8"))
@@ -17,7 +18,21 @@ CACHE = {}
 ERRORS = {}
 
 
+def use_expanded(kind):
+    return kind == "audio" and os.getenv("AUDIO_MODEL", "expanded_002") == "expanded_002"
+
+
 def bundle(kind):
+    if kind == "audio" and os.getenv("AUDIO_MODEL", "expanded_002") not in {
+        "expanded_002",
+        "baseline",
+    }:
+        raise ValueError("AUDIO_MODEL")
+    if use_expanded(kind):
+        path = ROOT / "experiments/audio_expansion/selected_head.npz"
+        if not path.is_file() or not all((encoder_dir(ROOT) / name).is_file() for name in FILES):
+            raise FileNotFoundError("expanded_002 requires the exported head and WavLM Base Plus")
+        return path
     path = ROOT / CONFIG[kind + "_checkpoint"]
     data = json.loads(path.read_text(encoding="utf8"))
     if data["kind"] != kind or data["version"] != 1:
@@ -53,7 +68,12 @@ def model(kind):
                 device = os.getenv("DEVICE", "auto")
                 if device not in ("auto", "cpu", "cuda"):
                     raise ValueError("DEVICE")
-                CACHE[kind] = TransferClassifier(path, kind, device)
+                if use_expanded(kind):
+                    from ml_engine.expanded_audio import ExpandedAudioClassifier
+
+                    CACHE[kind] = ExpandedAudioClassifier(path, encoder_dir(ROOT), device)
+                else:
+                    CACHE[kind] = TransferClassifier(path, kind, device)
                 ERRORS.pop(kind, None)
             except Exception:
                 ERRORS[kind] = "load_failed"
@@ -65,7 +85,12 @@ def audio(path, classifier):
     samples, rate = read_media_audio(path, 601)
     if len(samples) > 600 * rate:
         raise ValueError("duration")
-    _, report = analyze_audio(samples, rate, classifier, classifier.bundle_path.name)
+    name = (
+        classifier.model_name if hasattr(classifier, "model_name") else classifier.bundle_path.name
+    )
+    _, report = analyze_audio(samples, rate, classifier, name)
+    if hasattr(classifier, "head"):
+        report["tts_threshold"] = classifier.head.threshold
     for w in report["windows"]:
         if w["label"] == "UNKNOWN":
             w["score"] = None

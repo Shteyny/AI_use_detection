@@ -16,18 +16,32 @@ services:
     profiles: [queue]
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
+  encoder:
+    image: ai-sentinel-backend:local
+    pull_policy: never
+    environment:
+      AI_USE_WAVLM_PATH: /models/wavlm
+      HF_HOME: /tmp/huggingface
+    volumes:
+      - wavlm:/models/wavlm
+    command: ["python", "scripts/prepare_wavlm.py"]
   backend:
+    image: ai-sentinel-backend:local
     build:
       context: .
       dockerfile: backend/Dockerfile
     environment:
+      AI_USE_WAVLM_PATH: /models/wavlm
       DATABASE_URL: postgresql+psycopg://sentinel:${POSTGRES_PASSWORD}@db/sentinel
       DEVICE: ${DEVICE:-cpu}
     volumes:
+      - wavlm:/models/wavlm:ro
       - ./checkpoints:/app/checkpoints:ro
     tmpfs:
       - /tmp:size=3g,mode=1777
     depends_on:
+      encoder:
+        condition: service_completed_successfully
       db:
         condition: service_healthy
     healthcheck:
@@ -44,3 +58,4 @@ services:
         condition: service_healthy
 volumes:
   pgdata: {}
+  wavlm: {}

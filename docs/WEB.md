@@ -19,8 +19,13 @@
 
 ## Веса
 
-Запросите у автора исходной GPU-сборки весь каталог checkpoints и соответствующие энкодеры. В Git нет проверенной ссылки на обученные головы. Проверьте происхождение и контрольные суммы у поставщика. Разместите в checkpoints файлы audio-wavlm-baseline.json, video-efficientnet.json и face_detection_yunet_2023mar.onnx из OpenCV Zoo. В обоих JSON v1 укажите относительный head_path к соответствующему NPZ и encoder_path к каталогу WavLM с процессором или state_dict EfficientNet-B0. Скрипт обучения записывает абсолютные пути, замените их на относительные при переносе. Все ресурсы Docker должны быть внутри checkpoints. После замены перезапустите API.
+Файловый анализ и Live Monitor используют экспериментальную аудиоголову expanded_002 из experiments/audio_expansion/selected_head.npz. При первом запуске Docker Compose сервис encoder скачивает WavLM Base Plus (около 378 МБ) в том wavlm и проверяет SHA-256. При повторном запуске используется локальная копия. Для запуска без Docker выполните в окружении проекта:
 
+    python scripts/prepare_wavlm.py
+
+AI_USE_WAVLM_PATH позволяет выбрать каталог энкодера. В отчёте указаны имя модели, оценка TTS для каждого пригодного окна и порог из NPZ (0,8293496716). Модель предназначена для исследовательского использования, условия MLAAD описаны в experiments/audio_expansion/README.md. Для прежней аудиомодели установите AUDIO_MODEL=baseline в окружении процесса API и предоставьте checkpoints/audio-wavlm-baseline.json с указанными в нём файлами.
+
+Для видео нужны checkpoints/video-efficientnet.json, соответствующие энкодер и голова и checkpoints/face_detection_yunet_2023mar.onnx. Пути в JSON должны быть доступны внутри контейнера. После замены весов перезапустите API.
 При наличии лицензированных данных, манифеста и исходного энкодера можно обучить новую голову через scripts/train_transfer.py MANIFEST --kind audio --encoder PATH --cache CACHE --output checkpoints/audio-wavlm-baseline.json (для видео kind video и video-efficientnet.json). Это другая модель, для неё нужна своя оценка. Подготовка данных описана в DATA_SOURCES.md. Старые .pt остаются в Streamlit.
 
 ## API

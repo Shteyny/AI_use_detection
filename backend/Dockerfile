@@ -8,5 +8,9 @@ RUN pip install --no-cache-dir torch==2.6.0 torchvision==0.21.0 --index-url http
 COPY ml_engine ml_engine
 COPY backend/app backend/app
 COPY demo/config.json demo/config.json
+COPY scripts/prepare_wavlm.py scripts/
+COPY experiments/audio_research/experimental_head.py experiments/audio_research/
+COPY experiments/audio_expansion/selected_head.npz experiments/audio_expansion/
+RUN mkdir -p /models/wavlm && chown 10001 /models/wavlm
 USER 10001
 CMD ["uvicorn","backend.app.main:app","--host","0.0.0.0","--port","8000","--ws-max-size","16777216"]
