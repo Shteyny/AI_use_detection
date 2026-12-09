@@ -52,6 +52,18 @@ class VideoPipeline:
         self._results: dict[int, DetectionResult] = {}
         self.last_latency_ms = 0.0
 
+    def explanation_window(self, track_id: int):
+        """Return the window only on a fresh inference step."""
+        window = self._windows.get(track_id)
+        count = self._counts.get(track_id, 0)
+        if (
+            window is not None
+            and len(window) == self.window_size
+            and (count - self.window_size) % self.inference_stride == 0
+        ):
+            return list(window)
+        return None
+
     def process(self, frame: np.ndarray) -> list[FaceObservation]:
         start = perf_counter()
         boxes = self.detector.detect_boxes(frame)

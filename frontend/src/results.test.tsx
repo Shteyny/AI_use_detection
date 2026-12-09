@@ -11,8 +11,8 @@ it("keeps UNKNOWN separate from positive detections", () => {
       }}
     />,
   );
-  expect(html).toContain("Audio Detection · UNKNOWN");
-  expect(html).toContain("Video Detection · DEEPFAKE");
+  expect(html).toContain("Анализ аудио · UNKNOWN");
+  expect(html).toContain("Анализ видео · DEEPFAKE");
   expect(html).toContain("no audio");
   expect(html).not.toContain("100%");
 });

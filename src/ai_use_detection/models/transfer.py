@@ -104,6 +104,46 @@ class TransferClassifier:
         self.kind = kind
         self.positive = DetectionLabel.TTS if kind == "audio" else DetectionLabel.DEEPFAKE
 
+    def explain(self, samples) -> dict:
+        """Grad-CAM of the trained positive logit for the last sampled frame."""
+        if self.kind != "video":
+            raise ValueError("Grad-CAM is available for video")
+        array = np.asarray(samples, dtype=np.float32)
+        indices = np.linspace(0, len(array) - 1, 4).astype(int)
+        with self.encoder.lock, torch.enable_grad():
+            frames = torch.tensor(
+                array[indices].transpose(0, 3, 1, 2),
+                device=self.encoder.device,
+                requires_grad=True,
+            )
+            frames = nn.functional.interpolate(
+                frames,
+                size=(224, 224),
+                mode="bilinear",
+                align_corners=False,
+                antialias=True,
+            )
+            mean = frames.new_tensor([0.485, 0.456, 0.406])[None, :, None, None]
+            std = frames.new_tensor([0.229, 0.224, 0.225])[None, :, None, None]
+            activations = self.encoder.model((frames - mean) / std)
+            flattened = activations.flatten(2)
+            spatial = torch.cat([flattened.mean(2), flattened.std(2, unbiased=False)], dim=1)
+            features = torch.cat([spatial.mean(0), spatial.std(0, unbiased=False)], dim=0)
+            logit = (
+                (features - features.new_tensor(self.mean)) / features.new_tensor(self.scale)
+            ) @ features.new_tensor(self.coef) + self.intercept
+            gradient = torch.autograd.grad(logit, activations)[0]
+            weights = gradient.mean(dim=(2, 3), keepdim=True)
+            heatmap = (activations * weights).sum(1).relu()[-1]
+            peak = heatmap.max()
+            heatmap = heatmap / peak.clamp_min(1e-12)
+            return {
+                "heatmap": heatmap.detach().cpu().numpy(),
+                "face": array[indices[-1]],
+                "p_deepfake": float(logit.sigmoid().detach().cpu()),
+                "has_signal": bool(peak.detach().cpu() > 1e-12),
+            }
+
     def probabilities(self, features: np.ndarray) -> np.ndarray:
         logit = ((features - self.mean) / self.scale) @ self.coef + self.intercept
         return 1.0 / (1.0 + np.exp(-np.clip(logit, -50, 50)))

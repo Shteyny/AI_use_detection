@@ -1,3 +1,9 @@
+import {
+  VideoVisual,
+  AudioVisualization,
+  Preview,
+  AudioVisual,
+} from "./visuals";
 import { Button } from "./button";
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -14,6 +20,7 @@ import { base, get, Row } from "./api";
 import { UploadCloud } from "lucide-react";
 type Point = {
   start_s: number;
+  end_s?: number;
   score: number | null;
   label: string;
   track_id?: number;
@@ -23,6 +30,9 @@ type Channel = {
   label: string;
   status: string;
   report?: {
+    previews?: Preview[];
+    visualization?: AudioVisual;
+    visualization_error?: string;
     windows?: Point[];
     events?: Point[];
     coverage: number;
@@ -52,12 +62,38 @@ export function Results({ data }: { data: Output }) {
           c && (
             <section key={k}>
               <h2>
-                {k === "audio" ? "Audio" : "Video"} Detection · {c.label}
+                {k === "audio" ? "Анализ аудио" : "Анализ видео"} · {c.label}
               </h2>
               <code>{c.status}</code>
               {r && (
                 <>
                   <p>{r.conclusion_ru}</p>
+                  {k === "video" && !!r.previews?.length && (
+                    <VideoVisual previews={r.previews} />
+                  )}
+                  {k === "audio" && r.visualization && (
+                    <AudioVisualization
+                      visual={r.visualization}
+                      windows={r.windows || []}
+                    />
+                  )}
+                  {r.visualization_error && (
+                    <p role="alert">{r.visualization_error}</p>
+                  )}
+                  {k === "video" && !r.previews && (
+                    <p className="visual-note">
+                      Для тепловой карты загрузите файл и выполните новую
+                      проверку.
+                    </p>
+                  )}
+                  {k === "video" &&
+                    r.previews?.length === 0 &&
+                    !r.visualization_error && (
+                      <p className="visual-note">
+                        Недостаточно непрерывных кадров с лицом для тепловой
+                        карты.
+                      </p>
+                    )}
                   <small>
                     Покрытие {Math.round(100 * r.coverage)}% · Оценка выбранного
                     класса по времени (с)
@@ -134,6 +170,19 @@ export function Details() {
       <p>
         {row.data?.status} · {row.data?.info.duration?.toFixed(1) ?? "—"} с
       </p>
+      {row.data && ["running", "queued"].includes(row.data.status) && (
+        <section className="analysis-progress" aria-live="polite">
+          <div className="scan-line" />
+          <h2>
+            {row.data.status === "queued"
+              ? "Файл ожидает обработки"
+              : "Идёт анализ медиа"}
+          </h2>
+          <p>
+            После обработки появятся графики, кадры и визуализация признаков.
+          </p>
+        </section>
+      )}
       {(row.error || res.error) && (
         <p role="alert">{(row.error || res.error)?.message}</p>
       )}

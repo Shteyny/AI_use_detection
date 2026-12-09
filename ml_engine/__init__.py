@@ -1,4 +1,5 @@
 import json
+import logging
 import os
 from pathlib import Path
 from threading import RLock
@@ -81,7 +82,7 @@ def model(kind):
         return CACHE[kind]
 
 
-def audio(path, classifier):
+def audio(path, classifier, *, with_visuals=True):
     samples, rate = read_media_audio(path, 601)
     if len(samples) > 600 * rate:
         raise ValueError("duration")
@@ -91,13 +92,21 @@ def audio(path, classifier):
     _, report = analyze_audio(samples, rate, classifier, name)
     if hasattr(classifier, "head"):
         report["tts_threshold"] = classifier.head.threshold
+    if with_visuals:
+        try:
+            from ml_engine.visuals import audio_preview
+
+            report["visualization"] = audio_preview(samples, rate)
+        except Exception:
+            logging.exception("Audio visualization failed")
+            report["visualization_error"] = "Не удалось построить спектрограмму."
     for w in report["windows"]:
         if w["label"] == "UNKNOWN":
             w["score"] = None
     return report
 
 
-def video(path, classifier):
+def video(path, classifier, *, with_visuals=True):
     from ai_use_detection.application.pipeline import VideoPipeline
     from ai_use_detection.video.yunet import YuNetFaceDetector
 
@@ -105,16 +114,24 @@ def video(path, classifier):
     start = perf_counter()
     events = []
     count = 0
+    previews = []
+    next_preview = 0.0
+    captured_detection = False
+    can_explain = with_visuals and hasattr(classifier, "explain")
+    visual_error = None
     with av.open(str(path), options={"protocol_whitelist": "file"}) as media:
         fps = float(media.streams.video[0].average_rate or 0)
         if not 0 < fps <= 120:
             raise ValueError("fps")
+        duration = float(media.duration / av.time_base) if media.duration else 0
+        preview_interval = max(1.0, duration / 6)
         for i, frame in enumerate(media.decode(video=0)):
             t = frame.time if frame.time is not None else i / fps
             if i >= 72000 or t > 600 or frame.width * frame.height > 8294400:
                 raise ValueError("limits")
             count += 1
-            for obs in pipe.process(frame.to_ndarray(format="bgr24")):
+            image = frame.to_ndarray(format="bgr24")
+            for obs in pipe.process(image):
                 r = obs.result
                 events.append(
                     dict(
@@ -125,14 +142,37 @@ def video(path, classifier):
                         score=r.confidence if r.probabilities else None,
                     )
                 )
+                first_detection = r.label.value == "DEEPFAKE" and not captured_detection
+                if can_explain and (first_detection or (len(previews) < 6 and t >= next_preview)):
+                    window = pipe.explanation_window(obs.track_id)
+                    if window is not None:
+                        try:
+                            from ml_engine.visuals import video_preview
+
+                            preview = video_preview(image, obs, classifier.explain(window), t)
+                            if len(previews) == 6:
+                                previews[-1] = preview
+                            else:
+                                previews.append(preview)
+                            captured_detection |= first_detection
+                            next_preview = t + preview_interval
+                        except Exception:
+                            logging.exception("Video visualization failed")
+                            visual_error = "Не удалось построить тепловую карту."
+                            can_explain = False
     if not count:
         raise ValueError("empty video")
-    return video_report(
+    report = video_report(
         events, count, fps, classifier.bundle_path.name, (perf_counter() - start) * 1000
     )
+    if with_visuals:
+        report["previews"] = previews
+    if visual_error:
+        report["visualization_error"] = visual_error
+    return report
 
 
-def analyze(path, kinds):
+def analyze(path, kinds, *, with_visuals=True):
     out = {"warnings": []}
     for k, fn, positive in [("audio", audio, "TTS"), ("video", video, "DEEPFAKE")]:
         item = out[k] = dict(status="absent", label="UNKNOWN", score=None)
@@ -140,7 +180,7 @@ def analyze(path, kinds):
             out["warnings"].append(k + ": absent")
             continue
         try:
-            report = fn(path, model(k))
+            report = fn(path, model(k), with_visuals=with_visuals)
             label = (
                 positive
                 if report["review_required"]
@@ -152,8 +192,6 @@ def analyze(path, kinds):
             if label == "UNKNOWN":
                 out["warnings"].append(k + ": insufficient_data")
         except Exception as exc:
-            import logging
-
             logging.exception("Inference failed for %s", k)
             reason = status()[k]
             item["status"] = (

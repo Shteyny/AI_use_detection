@@ -1,0 +1,64 @@
+"""Small, self-contained previews retained with the analysis result."""
+
+import base64
+import math
+
+import cv2
+import numpy as np
+
+from ai_use_detection.audio.mel_spectrogram import AudioFeatures, log_mel_spectrogram
+
+
+def jpeg(image):
+    ok, encoded = cv2.imencode(".jpg", image, [cv2.IMWRITE_JPEG_QUALITY, 82])
+    if not ok:
+        raise ValueError("Preview encoding failed")
+    return "data:image/jpeg;base64," + base64.b64encode(encoded).decode("ascii")
+
+
+def video_preview(frame, observation, explanation, time_s):
+    height, width = frame.shape[:2]
+    scale = min(1.0, 720 / max(height, width))
+    preview = cv2.resize(frame, None, fx=scale, fy=scale)
+    x1, y1, x2, y2 = (int(value * scale) for value in observation.bbox)
+    color = (80, 175, 255) if observation.result.label.value == "DEEPFAKE" else (160, 220, 80)
+    cv2.rectangle(preview, (x1, y1), (x2, y2), color, 2)
+    face = cv2.cvtColor((explanation["face"] * 255).astype(np.uint8), cv2.COLOR_RGB2BGR)
+    face = cv2.resize(face, (320, 320))
+    heatmap = cv2.resize(explanation["heatmap"], (320, 320))
+    heat = cv2.applyColorMap((heatmap * 255).astype(np.uint8), cv2.COLORMAP_TURBO)
+    alpha = (heatmap * 0.65)[:, :, None]
+    overlay = (face * (1 - alpha) + heat * alpha).astype(np.uint8)
+    return {
+        "time_s": time_s,
+        "track_id": observation.track_id,
+        "label": observation.result.label.value,
+        "p_deepfake": explanation["p_deepfake"],
+        "has_signal": explanation["has_signal"],
+        "frame": jpeg(preview),
+        "face": jpeg(face),
+        "overlay": jpeg(overlay),
+    }
+
+
+def audio_preview(samples, rate):
+    # The preview needs at most a few thousand FFT windows even for a long upload.
+    config = AudioFeatures(sample_rate=rate, hop_length=max(160, math.ceil(len(samples) / 3000)))
+    features = log_mel_spectrogram(samples, config)
+    if not features.size:
+        return None
+    image = cv2.resize(
+        np.clip((features.T[::-1] + 100) / 100, 0, 1),
+        (min(1000, len(features)), 180),
+        interpolation=cv2.INTER_AREA,
+    )
+    image = cv2.applyColorMap((image * 255).astype(np.uint8), cv2.COLORMAP_TURBO)
+    peaks = [
+        float(np.max(np.abs(chunk))) if len(chunk) else 0
+        for chunk in np.array_split(samples, min(600, len(samples)))
+    ]
+    return {
+        "spectrogram": jpeg(image),
+        "peaks": peaks,
+        "duration_s": len(samples) / rate,
+    }

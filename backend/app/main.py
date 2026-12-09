@@ -293,7 +293,7 @@ async def live(ws: WebSocket, session_id: str):
 
                 def work(source, tracks):
                     try:
-                        return ml_engine.analyze(source, tracks)
+                        return ml_engine.analyze(source, tracks, with_visuals=False)
                     finally:
                         source.unlink(missing_ok=True)
 
