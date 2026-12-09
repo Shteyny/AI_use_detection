@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "kind": "video",
+  "encoder_path": "efficientnet_b0.pth",
+  "head_path": "video-efficientnet.npz",
+  "training_samples": 628,
+  "C": 0.001,
+  "feature_dim": 5120,
+  "manifest_digest": "ddea5609e707ae5bdff86546bc6375ef41833b5f3ead4864a6c56bf23343768e",
+  "selection": "minimum validation log loss; fixed threshold 0.5",
+  "candidates": [
+    {
+      "C": 0.0001,
+      "validation_loss": 0.49433582293037864,
+      "metrics": {
+        "samples": 160,
+        "threshold": 0.5,
+        "tp": 44,
+        "tn": 80,
+        "fp": 0,
+        "fn": 36,
+        "recall": 0.55,
+        "specificity": 1.0,
+        "precision": 1.0,
+        "f1": 0.7096774193548387,
+        "accuracy": 0.775,
+        "targets_met": false
+      }
+    },
+    {
+      "C": 0.001,
+      "validation_loss": 0.4687777616677522,
+      "metrics": {
+        "samples": 160,
+        "threshold": 0.5,
+        "tp": 44,
+        "tn": 80,
+        "fp": 0,
+        "fn": 36,
+        "recall": 0.55,
+        "specificity": 1.0,
+        "precision": 1.0,
+        "f1": 0.7096774193548387,
+        "accuracy": 0.775,
+        "targets_met": false
+      }
+    },
+    {
+      "C": 0.01,
+      "validation_loss": 0.5955204619619864,
+      "metrics": {
+        "samples": 160,
+        "threshold": 0.5,
+        "tp": 44,
+        "tn": 80,
+        "fp": 0,
+        "fn": 36,
+        "recall": 0.55,
+        "specificity": 1.0,
+        "precision": 1.0,
+        "f1": 0.7096774193548387,
+        "accuracy": 0.775,
+        "targets_met": false
+      }
+    },
+    {
+      "C": 0.1,
+      "validation_loss": 0.7738487989116571,
+      "metrics": {
+        "samples": 160,
+        "threshold": 0.5,
+        "tp": 44,
+        "tn": 80,
+        "fp": 0,
+        "fn": 36,
+        "recall": 0.55,
+        "specificity": 1.0,
+        "precision": 1.0,
+        "f1": 0.7096774193548387,
+        "accuracy": 0.775,
+        "targets_met": false
+      }
+    },
+    {
+      "C": 1.0,
+      "validation_loss": 1.091262812966,
+      "metrics": {
+        "samples": 160,
+        "threshold": 0.5,
+        "tp": 45,
+        "tn": 80,
+        "fp": 0,
+        "fn": 35,
+        "recall": 0.5625,
+        "specificity": 1.0,
+        "precision": 1.0,
+        "f1": 0.72,
+        "accuracy": 0.78125,
+        "targets_met": false
+      }
+    }
+  ],
+  "preprocessing": "YuNet per frame; prepare_face; IoUTracker; continuous 16-frame windows",
+  "skipped_pairs": 0,
+  "counts": {
+    "validation": 160,
+    "train": 628,
+    "test": 320
+  },
+  "encoder_sha256": "7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934",
+  "head_sha256": "7ab154b0a4bcc0014d9f0d4ab7dd543cf0be1307b9d8a2efbacd38f4080cead1"
+}

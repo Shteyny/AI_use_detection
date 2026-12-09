@@ -1,78 +1,78 @@
 {
-  "audio_checkpoint": "checkpoints/audio-wavlm-baseline.json",
-  "examples": [
-    {
-      "title": "Аудио · LIVE · LA_E_1171007",
-      "path": "data/raw/demo/LA_E_1171007.wav",
-      "truth": "LIVE"
-    },
-    {
-      "title": "Аудио · LIVE · LA_E_1285825",
-      "path": "data/raw/demo/LA_E_1285825.wav",
-      "truth": "LIVE"
-    },
-    {
-      "title": "Аудио · LIVE · LA_E_1320836",
-      "path": "data/raw/demo/LA_E_1320836.wav",
-      "truth": "LIVE"
-    },
-    {
-      "title": "Аудио · TTS · LA_E_1013128",
-      "path": "data/raw/demo/LA_E_1013128.wav",
-      "truth": "TTS"
-    },
-    {
-      "title": "Аудио · TTS · LA_E_1039225",
-      "path": "data/raw/demo/LA_E_1039225.wav",
-      "truth": "TTS"
-    },
-    {
-      "title": "Аудио · TTS · LA_E_1056218",
-      "path": "data/raw/demo/LA_E_1056218.wav",
-      "truth": "TTS"
-    },
-    {
-      "title": "Видео · LIVE · fjem0",
-      "path": "data/raw/demo/fjem0-sa1-real.mp4",
-      "truth": "LIVE"
-    },
-    {
-      "title": "Видео · DEEPFAKE · fjem0",
-      "path": "data/raw/demo/fjem0-sa1-fake.mp4",
-      "truth": "DEEPFAKE"
-    },
-    {
-      "title": "Видео · LIVE · fkms0",
-      "path": "data/raw/demo/fkms0-sa1-real.mp4",
-      "truth": "LIVE"
-    },
-    {
-      "title": "Видео · DEEPFAKE · fkms0",
-      "path": "data/raw/demo/fkms0-sa1-fake.mp4",
-      "truth": "DEEPFAKE"
-    },
-    {
-      "title": "Видео · LIVE · mrjo0",
-      "path": "data/raw/demo/mrjo0-sa1-real.mp4",
-      "truth": "LIVE"
-    },
-    {
-      "title": "Видео · DEEPFAKE · mrjo0",
-      "path": "data/raw/demo/mrjo0-sa1-fake.mp4",
-      "truth": "DEEPFAKE"
-    },
-    {
-      "title": "Видео · LIVE · mstk0",
-      "path": "data/raw/demo/mstk0-sa1-real.mp4",
-      "truth": "LIVE"
-    },
-    {
-      "title": "Видео · DEEPFAKE · mstk0",
-      "path": "data/raw/demo/mstk0-sa1-fake.mp4",
-      "truth": "DEEPFAKE"
-    }
-  ],
-  "video_checkpoint": "checkpoints/video-efficientnet.json",
-  "evaluation": "Контрольные подвыборки: аудио ASVspoof n=600, F1=0.950, Recall=0.905; видео DeepfakeTIMIT n=320, F1=0.987, Recall=0.981. Перенос на реальные конференции не подтверждён.",
-  "face_detector": "checkpoints/face_detection_yunet_2023mar.onnx"
+    "audio_checkpoint":  "checkpoints/audio-wavlm-baseline.json",
+    "examples":  [
+                     {
+                         "title":  "Аудио · LIVE · LA_E_1171007",
+                         "path":  "data/raw/demo/LA_E_1171007.wav",
+                         "truth":  "LIVE"
+                     },
+                     {
+                         "title":  "Аудио · LIVE · LA_E_1285825",
+                         "path":  "data/raw/demo/LA_E_1285825.wav",
+                         "truth":  "LIVE"
+                     },
+                     {
+                         "title":  "Аудио · LIVE · LA_E_1320836",
+                         "path":  "data/raw/demo/LA_E_1320836.wav",
+                         "truth":  "LIVE"
+                     },
+                     {
+                         "title":  "Аудио · TTS · LA_E_1013128",
+                         "path":  "data/raw/demo/LA_E_1013128.wav",
+                         "truth":  "TTS"
+                     },
+                     {
+                         "title":  "Аудио · TTS · LA_E_1039225",
+                         "path":  "data/raw/demo/LA_E_1039225.wav",
+                         "truth":  "TTS"
+                     },
+                     {
+                         "title":  "Аудио · TTS · LA_E_1056218",
+                         "path":  "data/raw/demo/LA_E_1056218.wav",
+                         "truth":  "TTS"
+                     },
+                     {
+                         "title":  "Видео · LIVE · fjem0",
+                         "path":  "data/raw/demo/fjem0-sa1-real.mp4",
+                         "truth":  "LIVE"
+                     },
+                     {
+                         "title":  "Видео · DEEPFAKE · fjem0",
+                         "path":  "data/raw/demo/fjem0-sa1-fake.mp4",
+                         "truth":  "DEEPFAKE"
+                     },
+                     {
+                         "title":  "Видео · LIVE · fkms0",
+                         "path":  "data/raw/demo/fkms0-sa1-real.mp4",
+                         "truth":  "LIVE"
+                     },
+                     {
+                         "title":  "Видео · DEEPFAKE · fkms0",
+                         "path":  "data/raw/demo/fkms0-sa1-fake.mp4",
+                         "truth":  "DEEPFAKE"
+                     },
+                     {
+                         "title":  "Видео · LIVE · mrjo0",
+                         "path":  "data/raw/demo/mrjo0-sa1-real.mp4",
+                         "truth":  "LIVE"
+                     },
+                     {
+                         "title":  "Видео · DEEPFAKE · mrjo0",
+                         "path":  "data/raw/demo/mrjo0-sa1-fake.mp4",
+                         "truth":  "DEEPFAKE"
+                     },
+                     {
+                         "title":  "Видео · LIVE · mstk0",
+                         "path":  "data/raw/demo/mstk0-sa1-real.mp4",
+                         "truth":  "LIVE"
+                     },
+                     {
+                         "title":  "Видео · DEEPFAKE · mstk0",
+                         "path":  "data/raw/demo/mstk0-sa1-fake.mp4",
+                         "truth":  "DEEPFAKE"
+                     }
+                 ],
+    "video_checkpoint":  "checkpoints/video-efficientnet.json",
+    "evaluation":  "Audio expanded_002: modern validation n=224, Recall=0.813, Specificity=0.821, F1=0.816. Video with YuNet: previously used test split n=320, Recall=0.881, Specificity=1.000, F1=0.937. Full-video false positives remain; conference accuracy is unverified.",
+    "face_detector":  "checkpoints/face_detection_yunet_2023mar.onnx"
 }

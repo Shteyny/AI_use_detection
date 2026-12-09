@@ -1,0 +1,38 @@
+{
+  "name": "all",
+  "C": 0.01,
+  "threshold": 0.8293496716149985,
+  "objective": 0.8125,
+  "validation": {
+    "asvspoof": {
+      "samples": 400,
+      "tp": 173,
+      "tn": 197,
+      "fp": 3,
+      "fn": 27,
+      "recall": 0.865,
+      "specificity": 0.985,
+      "f1": 0.9202127659574468
+    },
+    "librispeech": {
+      "samples": 72,
+      "tp": 0,
+      "tn": 71,
+      "fp": 1,
+      "fn": 0,
+      "recall": null,
+      "specificity": 0.9861111111111112,
+      "f1": null
+    },
+    "modern": {
+      "samples": 224,
+      "tp": 91,
+      "tn": 92,
+      "fp": 20,
+      "fn": 21,
+      "recall": 0.8125,
+      "specificity": 0.8214285714285714,
+      "f1": 0.8161434977578476
+    }
+  }
+}

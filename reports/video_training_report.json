@@ -1,0 +1,72 @@
+{
+  "training": {
+    "counts": {
+      "validation": 160,
+      "train": 628,
+      "test": 320
+    },
+    "groups_disjoint": true,
+    "people_disjoint": true,
+    "backbone": "EfficientNet-B0 frozen ImageNet encoder",
+    "trained_component": "StandardScaler plus logistic regression head",
+    "selection": "minimum validation log loss; fixed threshold 0.5",
+    "C": 0.001,
+    "manifest_digest": "ddea5609e707ae5bdff86546bc6375ef41833b5f3ead4864a6c56bf23343768e"
+  },
+  "regression_test": {
+    "samples": 320,
+    "threshold": 0.5,
+    "tp": 141,
+    "tn": 160,
+    "fp": 0,
+    "fn": 19,
+    "recall": 0.88125,
+    "specificity": 1.0,
+    "precision": 1.0,
+    "f1": 0.9368770764119602,
+    "accuracy": 0.940625,
+    "targets_met": false
+  },
+  "roc_auc": 0.987109375,
+  "pr_auc": 0.9906921033074493,
+  "prepared_clip_smoke": [
+    {
+      "example": "mrgg0-sa1-0-0",
+      "truth": 0,
+      "cpu_label": "LIVE",
+      "cpu_score": 0.11443040695808014,
+      "gpu_label": "LIVE",
+      "gpu_score": 0.11445991937064653
+    },
+    {
+      "example": "mrgg0-sa1-0-1",
+      "truth": 1,
+      "cpu_label": "DEEPFAKE",
+      "cpu_score": 0.6681955620652426,
+      "gpu_label": "DEEPFAKE",
+      "gpu_score": 0.6677562651014014
+    }
+  ],
+  "media_pipeline_smoke": [
+    {
+      "status": "completed",
+      "label": "DEEPFAKE",
+      "file": "fjem0-sa1-real.mp4",
+      "coverage": 0.9050632911392406,
+      "review_required": true,
+      "expected_label": "LIVE",
+      "classification_correct": false
+    },
+    {
+      "status": "completed",
+      "label": "DEEPFAKE",
+      "file": "fjem0-sa1-fake.mp4",
+      "coverage": 0.9050632911392406,
+      "review_required": true,
+      "expected_label": "DEEPFAKE",
+      "classification_correct": true
+    }
+  ],
+  "ml_engine_video_status": "loaded",
+  "limitations": "DeepfakeTIMIT/VidTIMIT only; this held-out split has been evaluated in previous experiments. No independent modern-deepfake, conference or Docker validation claimed."
+}
