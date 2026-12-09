@@ -1,0 +1,12 @@
+{
+  "new_clips": 876,
+  "new_speakers": 73,
+  "train": 4332,
+  "validation": 696,
+  "new_by_split": {
+    "train": 804,
+    "validation": 72
+  },
+  "snapshot_is_complete_download": false,
+  "limitations": "Experimental source mixture; new corpus contains LIVE only. No test evaluated. Cross-corpus speaker identity/pretraining overlap not established."
+}
