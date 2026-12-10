@@ -50,6 +50,7 @@ class LiveSession(Base):
 
 pool = ThreadPoolExecutor(1)
 jobs = {}
+processing_previews = {}
 LIMIT = 256 * 1024 * 1024
 P = "/api/v1"
 
@@ -123,7 +124,13 @@ async def run(id, path, kinds):
         with Session(engine) as db:
             fetch(db, id).status = "running"
             db.commit()
-        future = pool.submit(ml_engine.analyze, path, kinds)
+        if "video" in kinds:
+            preview = processing_previews[id] = {}
+            future = pool.submit(
+                ml_engine.analyze, path, kinds, on_frame=lambda frame: preview.update(frame=frame)
+            )
+        else:
+            future = pool.submit(ml_engine.analyze, path, kinds)
         try:
             result = await asyncio.wait_for(asyncio.wrap_future(future), 900)
         except asyncio.TimeoutError:
@@ -140,6 +147,7 @@ async def run(id, path, kinds):
                 db.add(AnalysisWarning(id=id, messages=result["warnings"]))
                 db.commit()
     finally:
+        processing_previews.pop(id, None)
         if future:
             future.add_done_callback(lambda _: path.unlink(missing_ok=True))
         else:
@@ -216,6 +224,13 @@ def history():
 def details(id: str):
     with Session(engine) as db:
         return fetch(db, id)
+
+
+@app.get(P + "/analyses/{id}/preview")
+async def processing_preview(id: str):
+    return JSONResponse(
+        processing_previews.get(id, {}).get("frame"), headers={"Cache-Control": "no-store"}
+    )
 
 
 @app.get(P + "/analyses/{id}/result")

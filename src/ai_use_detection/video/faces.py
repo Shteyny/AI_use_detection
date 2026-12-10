@@ -9,11 +9,7 @@ def validate_frame(frame: np.ndarray) -> None:
         raise ValueError("expected a nonempty uint8 BGR frame (H, W, 3)")
 
 
-def prepare_face(frame: np.ndarray, bbox: tuple, size: int = 96, margin: float = 0.1):
-    """Clip a padded box, resize, convert BGR to RGB and scale to [0,1]."""
-    validate_frame(frame)
-    if not isinstance(size, int) or isinstance(size, bool) or size <= 0:
-        raise ValueError("size must be a positive integer")
+def face_bounds(frame: np.ndarray, bbox: tuple, margin: float):
     box = np.asarray(bbox, dtype=float)
     if box.shape != (4,) or not np.isfinite(box).all() or not 0 <= margin <= 1:
         raise ValueError("invalid bbox or margin")
@@ -26,6 +22,15 @@ def prepare_face(frame: np.ndarray, bbox: tuple, size: int = 96, margin: float =
     bottom = min(frame.shape[0], int(np.ceil(y2 + dy)))
     if right <= left or bottom <= top:
         raise ValueError("bbox lies outside the frame")
+    return left, top, right, bottom
+
+
+def prepare_face(frame: np.ndarray, bbox: tuple, size: int = 96, margin: float = 0.1):
+    """Clip a padded box, resize, convert BGR to RGB and scale to [0,1]."""
+    validate_frame(frame)
+    if not isinstance(size, int) or isinstance(size, bool) or size <= 0:
+        raise ValueError("size must be a positive integer")
+    left, top, right, bottom = face_bounds(frame, bbox, margin)
     crop = cv2.resize(frame[top:bottom, left:right], (size, size))
     return cv2.cvtColor(crop, cv2.COLOR_BGR2RGB).astype(np.float32) / 255.0
 

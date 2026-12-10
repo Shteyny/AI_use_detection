@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export type Preview = {
   time_s: number;
@@ -168,6 +168,72 @@ export function AudioVisualization({
         Цвет фона сигнала соответствует решению модели по интервалам. Яркость
         спектрограммы показывает энергию звука.
       </p>
+    </div>
+  );
+}
+
+export type TimedMap = {
+  time_s: number;
+  end_s?: number;
+  image: string;
+  track_id: number;
+};
+
+export function mapAtTime(maps: TimedMap[], time: number) {
+  const index = maps.findIndex((map) => map.time_s > time);
+  const map = maps[(index < 0 ? maps.length : index) - 1];
+  return map && time < (map.end_s ?? map.time_s + 0.5) ? map : undefined;
+}
+
+export function HeatmapPlayer({
+  maps,
+  source,
+}: {
+  maps: TimedMap[];
+  source: string;
+}) {
+  const player = useRef<HTMLVideoElement>(null);
+  const [map, setMap] = useState<TimedMap>();
+  useEffect(() => {
+    const video = player.current;
+    if (!video || !video.requestVideoFrameCallback) return;
+    function frame(_: number, info: VideoFrameCallbackMetadata) {
+      setMap(mapAtTime(maps, info.mediaTime));
+      callback = video!.requestVideoFrameCallback(frame);
+    }
+    let callback = video.requestVideoFrameCallback(frame);
+    return () => video.cancelVideoFrameCallback(callback);
+  }, [source, maps]);
+  return (
+    <div className="visual-panel">
+      <h3>Видео и тепловая карта лица</h3>
+      <div className="frame-grid">
+        <video
+          ref={player}
+          controls
+          src={source}
+          style={{ width: "100%" }}
+          onTimeUpdate={(e) => {
+            if (typeof e.currentTarget.requestVideoFrameCallback !== "function")
+              setMap(mapAtTime(maps, e.currentTarget.currentTime));
+          }}
+          onSeeked={(e) => setMap(mapAtTime(maps, e.currentTarget.currentTime))}
+        />
+        {map ? (
+          <figure>
+            <img
+              className="face-preview"
+              src={map.image}
+              alt="Тепловая карта лица в текущем интервале"
+            />
+            <figcaption>
+              Grad-CAM · лицо #{map.track_id} · {map.time_s.toFixed(2)} с
+            </figcaption>
+          </figure>
+        ) : (
+          <p>Для этого момента карта отсутствует.</p>
+        )}
+      </div>
     </div>
   );
 }

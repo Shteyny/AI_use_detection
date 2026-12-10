@@ -16,3 +16,17 @@ it("keeps UNKNOWN separate from positive detections", () => {
   expect(html).toContain("no audio");
   expect(html).not.toContain("100%");
 });
+
+it("flags synthesized speech in a video with a LIVE image", () => {
+  const html = renderToStaticMarkup(
+    <Results
+      data={{
+        warnings: [],
+        audio: { status: "completed", label: "TTS" },
+        video: { status: "completed", label: "LIVE" },
+      }}
+    />,
+  );
+  expect(html).toContain("Совместная проверка");
+  expect(html).toContain("Обнаружены признаки синтеза");
+});

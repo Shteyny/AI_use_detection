@@ -16,6 +16,21 @@ def jpeg(image):
     return "data:image/jpeg;base64," + base64.b64encode(encoded).decode("ascii")
 
 
+def face_overlay(explanation, size):
+    face = cv2.cvtColor((explanation["face"] * 255).astype(np.uint8), cv2.COLOR_RGB2BGR)
+    face = cv2.resize(face, (size, size))
+    heatmap = cv2.resize(explanation["heatmap"], (size, size))
+    heat = cv2.applyColorMap((heatmap * 255).astype(np.uint8), cv2.COLORMAP_TURBO)
+    alpha = (heatmap * 0.65)[:, :, None]
+    overlay = (face * (1 - alpha) + heat * alpha).astype(np.uint8)
+    return face, overlay
+
+
+def compact_overlay(explanation):
+    _, overlay = face_overlay(explanation, 96)
+    return jpeg(overlay)
+
+
 def video_preview(frame, observation, explanation, time_s):
     height, width = frame.shape[:2]
     scale = min(1.0, 720 / max(height, width))
@@ -23,12 +38,7 @@ def video_preview(frame, observation, explanation, time_s):
     x1, y1, x2, y2 = (int(value * scale) for value in observation.bbox)
     color = (80, 175, 255) if observation.result.label.value == "DEEPFAKE" else (160, 220, 80)
     cv2.rectangle(preview, (x1, y1), (x2, y2), color, 2)
-    face = cv2.cvtColor((explanation["face"] * 255).astype(np.uint8), cv2.COLOR_RGB2BGR)
-    face = cv2.resize(face, (320, 320))
-    heatmap = cv2.resize(explanation["heatmap"], (320, 320))
-    heat = cv2.applyColorMap((heatmap * 255).astype(np.uint8), cv2.COLORMAP_TURBO)
-    alpha = (heatmap * 0.65)[:, :, None]
-    overlay = (face * (1 - alpha) + heat * alpha).astype(np.uint8)
+    face, overlay = face_overlay(explanation, 320)
     return {
         "time_s": time_s,
         "track_id": observation.track_id,
@@ -39,6 +49,24 @@ def video_preview(frame, observation, explanation, time_s):
         "face": jpeg(face),
         "overlay": jpeg(overlay),
     }
+
+
+def processing_frame(frame, bbox, heatmap):
+    """Composite Grad-CAM in the same padded region used by the face encoder."""
+    from ai_use_detection.video.faces import face_bounds
+
+    scale = min(1.0, 720 / max(frame.shape[:2]))
+    preview = cv2.resize(frame, None, fx=scale, fy=scale)
+    if bbox is not None:
+        bounds = face_bounds(frame, bbox, 0.1)
+        x1, y1, x2, y2 = (round(value * scale) for value in bounds)
+        region = preview[y1:y2, x1:x2]
+        if region.size:
+            mask = cv2.resize(heatmap, (region.shape[1], region.shape[0]))
+            heat = cv2.applyColorMap((mask * 255).astype(np.uint8), cv2.COLORMAP_TURBO)
+            alpha = (mask * 0.65)[:, :, None]
+            region[:] = region * (1 - alpha) + heat * alpha
+    return jpeg(preview)
 
 
 def audio_preview(samples, rate):

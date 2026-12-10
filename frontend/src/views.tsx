@@ -1,5 +1,7 @@
 import {
   VideoVisual,
+  HeatmapPlayer,
+  TimedMap,
   AudioVisualization,
   Preview,
   AudioVisual,
@@ -30,6 +32,7 @@ type Channel = {
   label: string;
   status: string;
   report?: {
+    heatmaps?: TimedMap[];
     previews?: Preview[];
     visualization?: AudioVisual;
     visualization_error?: string;
@@ -48,6 +51,25 @@ export type Output = {
 export function Results({ data }: { data: Output }) {
   return (
     <>
+      {data.audio &&
+        data.video &&
+        data.audio.status !== "absent" &&
+        data.video.status !== "absent" && (
+          <section>
+            <h2>Совместная проверка</h2>
+            <p>
+              Изображение · {data.video.label}. Звуковая дорожка ·{" "}
+              {data.audio.label}.
+            </p>
+            <strong>
+              {data.video.label === "DEEPFAKE" || data.audio.label === "TTS"
+                ? "Обнаружены признаки синтеза"
+                : data.video.label === "LIVE" && data.audio.label === "LIVE"
+                  ? "Обе модели классифицировали материал как LIVE"
+                  : "Недостаточно данных для полного вывода"}
+            </strong>
+          </section>
+        )}
       {data.processing_s != null && <p>Обработка · {data.processing_s} с</p>}
       {data.warnings.map((w) => (
         <p role="alert" key={w}>
@@ -158,11 +180,44 @@ export function Details() {
   const done = ["completed", "failed", "timeout"].includes(
     row.data?.status || "",
   );
+  const processingVideo =
+    row.data?.status === "running" && row.data.info.kinds.includes("video");
+  const preview = useQuery<{
+    time_s: number;
+    image: string;
+    mapped: boolean;
+  } | null>({
+    queryKey: [path, "preview"],
+    queryFn: () => get(path + "/preview"),
+    enabled: processingVideo,
+    refetchInterval: processingVideo ? 150 : false,
+    gcTime: 0,
+  });
   const res = useQuery<Output>({
     queryKey: [path, "result"],
     queryFn: () => get(path + "/result"),
     enabled: done,
   });
+  const { data: last } = useQuery<{ id: string; file: File }>({
+    queryKey: ["playback-file"],
+    enabled: false,
+  });
+  const [picked, setPicked] = useState<{ id?: string; file: File }>();
+  const file =
+    picked && picked.id === id
+      ? picked.file
+      : last && last.id === id
+        ? last.file
+        : undefined;
+  const [source, setSource] = useState("");
+  useEffect(() => {
+    const url = file ? URL.createObjectURL(file) : "";
+    setSource(url);
+    return () => {
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [file]);
+  const maps = res.data?.video?.report?.heatmaps;
   return (
     <>
       <Link to="/history">← История</Link>
@@ -178,9 +233,25 @@ export function Details() {
               ? "Файл ожидает обработки"
               : "Идёт анализ медиа"}
           </h2>
-          <p>
-            После обработки появятся графики, кадры и визуализация признаков.
-          </p>
+          {processingVideo && preview.data ? (
+            <figure>
+              <img
+                src={preview.data.image}
+                style={{ width: "100%", maxWidth: 720 }}
+                alt="Текущий кадр обработки видео"
+              />
+              <figcaption>
+                {preview.data.time_s.toFixed(2)} с ·{" "}
+                {preview.data.mapped ? "Тепловая карта лица" : "Кадр без карты"}
+              </figcaption>
+            </figure>
+          ) : (
+            <p>
+              {processingVideo
+                ? "Ожидаем первый кадр…"
+                : "После обработки появится отчёт."}
+            </p>
+          )}
         </section>
       )}
       {(row.error || res.error) && (
@@ -188,6 +259,25 @@ export function Details() {
       )}
       {res.data && (
         <>
+          {!!maps?.length &&
+            (source ? (
+              <HeatmapPlayer key={source} maps={maps} source={source} />
+            ) : (
+              <label>
+                Для воспроизведения с картой выберите исходный файл{" "}
+                {row.data?.name}
+                <input
+                  type="file"
+                  accept="video/*"
+                  onChange={(e) => {
+                    const f = e.target.files?.[0];
+                    if (f && f.name === row.data?.name)
+                      setPicked({ id, file: f });
+                    else if (f) alert("Выберите исходный файл этой проверки");
+                  }}
+                />
+              </label>
+            ))}
           <Results data={res.data} />
           <a className="btn" href={base + path + "/report"}>
             JSON
@@ -220,6 +310,7 @@ export function Media() {
     [error, E] = useState(""),
     [progress, P] = useState<number>();
   const navigate = useNavigate();
+  const qc = useQueryClient();
   useEffect(() => {
     if (file) {
       const src = URL.createObjectURL(file);
@@ -239,8 +330,10 @@ export function Media() {
     x.responseType = "json";
     x.onload = () => {
       P(undefined);
-      if (x.status === 202) navigate("/history/" + x.response.id);
-      else E(String(x.response?.detail || "Ошибка загрузки"));
+      if (x.status === 202) {
+        qc.setQueryData(["playback-file"], { id: x.response.id, file });
+        navigate("/history/" + x.response.id);
+      } else E(String(x.response?.detail || "Ошибка загрузки"));
     };
     x.onerror = () => {
       P(undefined);

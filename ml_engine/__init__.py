@@ -106,7 +106,7 @@ def audio(path, classifier, *, with_visuals=True):
     return report
 
 
-def video(path, classifier, *, with_visuals=True):
+def video(path, classifier, *, with_visuals=True, on_frame=None):
     from ai_use_detection.application.pipeline import VideoPipeline
     from ai_use_detection.video.yunet import YuNetFaceDetector
 
@@ -115,6 +115,10 @@ def video(path, classifier, *, with_visuals=True):
     events = []
     count = 0
     previews = []
+    next_live = 0.0
+    live_mask = None
+    next_map = 0.0
+    heatmaps = []
     next_preview = 0.0
     captured_detection = False
     can_explain = with_visuals and hasattr(classifier, "explain")
@@ -124,14 +128,20 @@ def video(path, classifier, *, with_visuals=True):
         if not 0 < fps <= 120:
             raise ValueError("fps")
         duration = float(media.duration / av.time_base) if media.duration else 0
+        media_start = (media.start_time or 0) / av.time_base
         preview_interval = max(1.0, duration / 6)
         for i, frame in enumerate(media.decode(video=0)):
-            t = frame.time if frame.time is not None else i / fps
+            t = max(0.0, frame.time - media_start) if frame.time is not None else i / fps
             if i >= 72000 or t > 600 or frame.width * frame.height > 8294400:
                 raise ValueError("limits")
             count += 1
             image = frame.to_ndarray(format="bgr24")
-            for obs in pipe.process(image):
+            observations = pipe.process(image)
+            if heatmaps:
+                last = heatmaps[-1]
+                if not any(o.track_id == last["track_id"] for o in observations):
+                    last["end_s"] = min(last["end_s"], t)
+            for obs in observations:
                 r = obs.result
                 events.append(
                     dict(
@@ -143,13 +153,31 @@ def video(path, classifier, *, with_visuals=True):
                     )
                 )
                 first_detection = r.label.value == "DEEPFAKE" and not captured_detection
-                if can_explain and (first_detection or (len(previews) < 6 and t >= next_preview)):
+                snapshot = first_detection or (len(previews) < 6 and t >= next_preview)
+                if can_explain and (snapshot or t >= next_map):
                     window = pipe.explanation_window(obs.track_id)
                     if window is not None:
                         try:
-                            from ml_engine.visuals import video_preview
+                            from ml_engine.visuals import compact_overlay, video_preview
 
-                            preview = video_preview(image, obs, classifier.explain(window), t)
+                            explanation = classifier.explain(window)
+                            if t >= next_map:
+                                if heatmaps:
+                                    heatmaps[-1]["end_s"] = min(heatmaps[-1]["end_s"], t)
+                                heatmaps.append(
+                                    dict(
+                                        time_s=t,
+                                        end_s=t + 0.5 + pipe.inference_stride / fps,
+                                        image=compact_overlay(explanation),
+                                        track_id=obs.track_id,
+                                    )
+                                )
+                                live_mask = explanation["heatmap"]
+                                next_live = t
+                                next_map = t + 0.5
+                            if not snapshot:
+                                continue
+                            preview = video_preview(image, obs, explanation, t)
                             if len(previews) == 6:
                                 previews[-1] = preview
                             else:
@@ -160,6 +188,22 @@ def video(path, classifier, *, with_visuals=True):
                             logging.exception("Video visualization failed")
                             visual_error = "Не удалось построить тепловую карту."
                             can_explain = False
+            if on_frame is not None and t >= next_live:
+                from ml_engine.visuals import processing_frame
+
+                current = heatmaps[-1] if heatmaps and t < heatmaps[-1]["end_s"] else None
+                face = next(
+                    (o for o in observations if current and o.track_id == current["track_id"]),
+                    None,
+                )
+                on_frame(
+                    dict(
+                        time_s=t,
+                        mapped=face is not None,
+                        image=processing_frame(image, face.bbox if face else None, live_mask),
+                    )
+                )
+                next_live = t + 0.125
     if not count:
         raise ValueError("empty video")
     report = video_report(
@@ -167,20 +211,22 @@ def video(path, classifier, *, with_visuals=True):
     )
     if with_visuals:
         report["previews"] = previews
+        report["heatmaps"] = heatmaps
     if visual_error:
         report["visualization_error"] = visual_error
     return report
 
 
-def analyze(path, kinds, *, with_visuals=True):
+def analyze(path, kinds, *, with_visuals=True, on_frame=None):
     out = {"warnings": []}
-    for k, fn, positive in [("audio", audio, "TTS"), ("video", video, "DEEPFAKE")]:
+    for k, fn, positive in [("video", video, "DEEPFAKE"), ("audio", audio, "TTS")]:
         item = out[k] = dict(status="absent", label="UNKNOWN", score=None)
         if k not in kinds:
             out["warnings"].append(k + ": absent")
             continue
         try:
-            report = fn(path, model(k), with_visuals=with_visuals)
+            options = {"on_frame": on_frame} if k == "video" and on_frame else {}
+            report = fn(path, model(k), with_visuals=with_visuals, **options)
             label = (
                 positive
                 if report["review_required"]

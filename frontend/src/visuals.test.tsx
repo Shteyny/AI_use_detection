@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { Results } from "./views";
-import { VideoVisual, AudioVisualization } from "./visuals";
+import { VideoVisual, AudioVisualization, mapAtTime } from "./visuals";
 
 describe("analysis visuals", () => {
   it("keeps historical reports readable", () => {
@@ -54,4 +54,15 @@ describe("analysis visuals", () => {
     expect(html).not.toContain("NaN");
     expect(html).toContain("UNKNOWN");
   });
+});
+
+it("synchronizes maps across seeks and gaps in face detection", () => {
+  const maps = [1, 3].map((time_s) => ({ time_s, track_id: 1, image: "map" }));
+  expect(mapAtTime(maps, 0.9)).toBeUndefined();
+  expect(mapAtTime(maps, 3.1)).toBe(maps[1]);
+  expect(mapAtTime(maps, 1.2)).toBe(maps[0]);
+  expect(mapAtTime(maps, 1.5)).toBeUndefined();
+  const cut = [{ ...maps[0], end_s: 1.1 }];
+  expect(mapAtTime(cut, 1.09)).toBe(cut[0]);
+  expect(mapAtTime(cut, 1.1)).toBeUndefined();
 });
