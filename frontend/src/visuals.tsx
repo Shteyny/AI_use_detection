@@ -175,14 +175,26 @@ export function AudioVisualization({
 export type TimedMap = {
   time_s: number;
   end_s?: number;
-  image: string;
+  image?: string;
+  mask?: string;
+  positions?: [number, number, number, number, number][];
   track_id: number;
 };
 
 export function mapAtTime(maps: TimedMap[], time: number) {
-  const index = maps.findIndex((map) => map.time_s > time);
-  const map = maps[(index < 0 ? maps.length : index) - 1];
+  const map = latestAt(maps, time, (m) => m.time_s);
   return map && time < (map.end_s ?? map.time_s + 0.5) ? map : undefined;
+}
+
+function latestAt<T>(items: T[], time: number, stamp: (item: T) => number) {
+  let lo = 0,
+    hi = items.length;
+  while (lo < hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (stamp(items[mid]) <= time) lo = mid + 1;
+    else hi = mid;
+  }
+  return items[lo - 1] as T | undefined;
 }
 
 export function HeatmapPlayer({
@@ -193,47 +205,84 @@ export function HeatmapPlayer({
   source: string;
 }) {
   const player = useRef<HTMLVideoElement>(null);
-  const [map, setMap] = useState<TimedMap>();
+  const [time, setTime] = useState(-1);
+  const map = mapAtTime(maps, time);
+  const box = map?.positions && latestAt(map.positions, time, (p) => p[0]);
+  const legacy = !maps[0]?.mask;
+  const panel = useRef<HTMLDivElement>(null);
+  const [aspect, setAspect] = useState(16 / 9);
+
   useEffect(() => {
     const video = player.current;
     if (!video || !video.requestVideoFrameCallback) return;
     function frame(_: number, info: VideoFrameCallbackMetadata) {
-      setMap(mapAtTime(maps, info.mediaTime));
+      setTime(info.mediaTime + 0.000001);
       callback = video!.requestVideoFrameCallback(frame);
     }
     let callback = video.requestVideoFrameCallback(frame);
     return () => video.cancelVideoFrameCallback(callback);
   }, [source, maps]);
   return (
-    <div className="visual-panel">
+    <div className="visual-panel playback-panel" ref={panel}>
       <h3>Видео и тепловая карта лица</h3>
-      <div className="frame-grid">
+      <div
+        className="heatmap-stage"
+        style={{ maxWidth: `calc((100vh - 9rem) * ${aspect})` }}
+      >
         <video
           ref={player}
           controls
+          playsInline
+          controlsList="nofullscreen"
+          disablePictureInPicture
           src={source}
           style={{ width: "100%" }}
+          onLoadedMetadata={(e) => {
+            const v = e.currentTarget;
+            if (v.videoHeight) setAspect(v.videoWidth / v.videoHeight);
+          }}
           onTimeUpdate={(e) => {
             if (typeof e.currentTarget.requestVideoFrameCallback !== "function")
-              setMap(mapAtTime(maps, e.currentTarget.currentTime));
+              setTime(e.currentTarget.currentTime);
           }}
-          onSeeked={(e) => setMap(mapAtTime(maps, e.currentTarget.currentTime))}
+          onSeeking={() => setTime(-1)}
+          onSeeked={(e) => setTime(e.currentTarget.currentTime)}
         />
-        {map ? (
-          <figure>
-            <img
-              className="face-preview"
-              src={map.image}
-              alt="Тепловая карта лица в текущем интервале"
-            />
-            <figcaption>
-              Grad-CAM · лицо #{map.track_id} · {map.time_s.toFixed(2)} с
-            </figcaption>
-          </figure>
-        ) : (
-          <p>Для этого момента карта отсутствует.</p>
+        {box && map?.mask && (
+          <img
+            className="tracked-heatmap"
+            src={map.mask}
+            alt="Тепловая карта лица"
+            style={{
+              left: box[1] * 100 + "%",
+              top: box[2] * 100 + "%",
+              width: box[3] * 100 + "%",
+              height: box[4] * 100 + "%",
+            }}
+          />
         )}
       </div>
+      {typeof document !== "undefined" && document.fullscreenEnabled && (
+        <button
+          type="button"
+          onClick={() =>
+            document.fullscreenElement
+              ? document.exitFullscreen()
+              : panel.current?.requestFullscreen()
+          }
+        >
+          Полноэкранный режим
+        </button>
+      )}
+      {legacy && <p>Для наложения на видео повторите анализ этого файла.</p>}
+      {legacy && map?.image && (
+        <img src={map.image} alt="Карта из сохранённого отчёта" />
+      )}
+      <small>
+        {map
+          ? `Grad-CAM · лицо #${map.track_id} · ${map.time_s.toFixed(2)} с`
+          : "Для этого момента карта отсутствует."}
+      </small>
     </div>
   );
 }

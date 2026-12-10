@@ -26,9 +26,14 @@ def face_overlay(explanation, size):
     return face, overlay
 
 
-def compact_overlay(explanation):
-    _, overlay = face_overlay(explanation, 96)
-    return jpeg(overlay)
+def playback_mask(explanation):
+    mask = cv2.resize(explanation["heatmap"], (64, 64))
+    heat = cv2.applyColorMap((mask * 255).astype(np.uint8), cv2.COLORMAP_TURBO)
+    rgba = np.dstack((heat, (mask * (255 * 0.65)).astype(np.uint8)))
+    ok, encoded = cv2.imencode(".png", rgba)
+    if not ok:
+        raise ValueError("Heatmap encoding failed")
+    return "data:image/png;base64," + base64.b64encode(encoded).decode("ascii")
 
 
 def video_preview(frame, observation, explanation, time_s):

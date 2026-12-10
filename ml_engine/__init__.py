@@ -108,6 +108,7 @@ def audio(path, classifier, *, with_visuals=True):
 
 def video(path, classifier, *, with_visuals=True, on_frame=None):
     from ai_use_detection.application.pipeline import VideoPipeline
+    from ai_use_detection.video.faces import face_bounds
     from ai_use_detection.video.yunet import YuNetFaceDetector
 
     pipe = VideoPipeline(YuNetFaceDetector(ROOT / CONFIG["face_detector"]), classifier)
@@ -158,7 +159,7 @@ def video(path, classifier, *, with_visuals=True, on_frame=None):
                     window = pipe.explanation_window(obs.track_id)
                     if window is not None:
                         try:
-                            from ml_engine.visuals import compact_overlay, video_preview
+                            from ml_engine.visuals import playback_mask, video_preview
 
                             explanation = classifier.explain(window)
                             if t >= next_map:
@@ -168,7 +169,8 @@ def video(path, classifier, *, with_visuals=True, on_frame=None):
                                     dict(
                                         time_s=t,
                                         end_s=t + 0.5 + pipe.inference_stride / fps,
-                                        image=compact_overlay(explanation),
+                                        mask=playback_mask(explanation),
+                                        positions=[],
                                         track_id=obs.track_id,
                                     )
                                 )
@@ -188,14 +190,24 @@ def video(path, classifier, *, with_visuals=True, on_frame=None):
                             logging.exception("Video visualization failed")
                             visual_error = "Не удалось построить тепловую карту."
                             can_explain = False
+            current = heatmaps[-1] if heatmaps and t < heatmaps[-1]["end_s"] else None
+            face = next(
+                (o for o in observations if current and o.track_id == current["track_id"]), None
+            )
+            if face is not None:
+                x1, y1, x2, y2 = face_bounds(image, face.bbox, 0.1)
+                current["positions"].append(
+                    [
+                        t,
+                        x1 / frame.width,
+                        y1 / frame.height,
+                        (x2 - x1) / frame.width,
+                        (y2 - y1) / frame.height,
+                    ]
+                )
             if on_frame is not None and t >= next_live:
                 from ml_engine.visuals import processing_frame
 
-                current = heatmaps[-1] if heatmaps and t < heatmaps[-1]["end_s"] else None
-                face = next(
-                    (o for o in observations if current and o.track_id == current["track_id"]),
-                    None,
-                )
                 on_frame(
                     dict(
                         time_s=t,
