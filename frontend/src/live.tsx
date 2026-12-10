@@ -1,3 +1,4 @@
+import { screenPreview } from "./screen-preview";
 import { Button } from "./button";
 import { useEffect, useRef, useState } from "react";
 import { Results, type Output } from "./views";
@@ -6,12 +7,15 @@ export function Live() {
   const ref = useRef<HTMLVideoElement>(null),
     stop = useRef(() => {}),
     pause = useRef(false),
+    togglePreview = useRef(() => {}),
     epoch = useRef(0),
     generation = useRef(0);
   const [state, S] = useState("Готов"),
     [audio, A] = useState(false),
     [active, B] = useState(false),
     [data, D] = useState<Output & { offset: number }>();
+  const [frame, setFrame] = useState<{ image: string; mapped: boolean }>();
+  const [previewError, setPreviewError] = useState(false);
   useEffect(
     () => () => {
       generation.current++;
@@ -27,13 +31,19 @@ export function Live() {
       timer = 0,
       busy = false,
       closed = false;
+    let closePreview = () => {};
     function finish(reason = "Остановлено") {
       if (closed) return;
       closed = true;
       clearTimeout(timer);
+      closePreview();
+      togglePreview.current = () => {};
+      if (rec?.state === "recording") rec.stop();
       ws?.close();
       stream?.getTracks().forEach((t) => t.stop());
       if (generation.current === n) {
+        setFrame(undefined);
+        setPreviewError(false);
         B(false);
         S(reason);
         A(false);
@@ -115,6 +125,23 @@ export function Live() {
       }
       ws.onopen = () => {
         S("Идёт захват");
+        togglePreview.current = () => {
+          closePreview();
+          setFrame(undefined);
+          setPreviewError(false);
+          if (!pause.current && !closed) {
+            closePreview = screenPreview(
+              ref.current!,
+              ws!.url.replace("/live/", "/live-preview/"),
+              setFrame,
+              () => {
+                setFrame(undefined);
+                setPreviewError(true);
+              },
+            );
+          }
+        };
+        togglePreview.current();
         record();
       };
     } catch (e) {
@@ -128,7 +155,27 @@ export function Live() {
         <p>
           {state} · Аудио {audio ? "доступно" : "недоступно"}
         </p>
+        {frame && (
+          <img
+            className="live-composite"
+            src={frame.image}
+            data-mapped={frame.mapped}
+            alt="Трансляция экрана с анализом лица"
+          />
+        )}
+        {previewError && <p role="alert">Тепловая карта недоступна.</p>}
         <video
+          style={
+            frame
+              ? {
+                  position: "absolute",
+                  width: 1,
+                  height: 1,
+                  opacity: 0,
+                  pointerEvents: "none",
+                }
+              : undefined
+          }
           autoPlay
           muted
           playsInline
@@ -143,6 +190,7 @@ export function Live() {
           onClick={() => {
             epoch.current++;
             pause.current = !pause.current;
+            togglePreview.current();
             S(pause.current ? "Пауза" : "Идёт захват");
           }}
         >
@@ -160,7 +208,7 @@ export function Live() {
       {data && (
         <>
           <h2>Фрагмент с {data.offset.toFixed(1)} с</h2>
-          <Results data={data} />
+          <Results data={data} live />
         </>
       )}
     </>

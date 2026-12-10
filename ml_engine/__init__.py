@@ -126,13 +126,20 @@ def video(path, classifier, *, with_visuals=True, on_frame=None):
     visual_error = None
     with av.open(str(path), options={"protocol_whitelist": "file"}) as media:
         fps = float(media.streams.video[0].average_rate or 0)
+        # Screen recordings can omit the rate or report the container time base as FPS.
         if not 0 < fps <= 120:
-            raise ValueError("fps")
+            fps = 0.0
         duration = float(media.duration / av.time_base) if media.duration else 0
         media_start = (media.start_time or 0) / av.time_base
         preview_interval = max(1.0, duration / 6)
+        first_time = None
         for i, frame in enumerate(media.decode(video=0)):
+            if frame.time is None and not fps:
+                raise ValueError("missing frame timing")
             t = max(0.0, frame.time - media_start) if frame.time is not None else i / fps
+            if first_time is None:
+                first_time = t
+            observed_fps = i / (t - first_time) if t > first_time else 0.0
             if i >= 72000 or t > 600 or frame.width * frame.height > 8294400:
                 raise ValueError("limits")
             count += 1
@@ -168,7 +175,9 @@ def video(path, classifier, *, with_visuals=True, on_frame=None):
                                 heatmaps.append(
                                     dict(
                                         time_s=t,
-                                        end_s=t + 0.5 + pipe.inference_stride / fps,
+                                        end_s=t
+                                        + 0.5
+                                        + pipe.inference_stride / (fps or observed_fps or 1),
                                         mask=playback_mask(explanation),
                                         positions=[],
                                         track_id=obs.track_id,
@@ -218,6 +227,9 @@ def video(path, classifier, *, with_visuals=True, on_frame=None):
                 next_live = t + 0.125
     if not count:
         raise ValueError("empty video")
+    fps = fps or observed_fps or 1.0
+    if fps > 120:
+        raise ValueError("fps")
     report = video_report(
         events, count, fps, classifier.bundle_path.name, (perf_counter() - start) * 1000
     )

@@ -48,7 +48,7 @@ export type Output = {
   warnings: string[];
   processing_s?: number;
 };
-export function Results({ data }: { data: Output }) {
+export function Results({ data, live = false }: { data: Output; live?: boolean }) {
   return (
     <>
       {data.audio &&
@@ -102,7 +102,7 @@ export function Results({ data }: { data: Output }) {
                   {r.visualization_error && (
                     <p role="alert">{r.visualization_error}</p>
                   )}
-                  {k === "video" && !r.previews && (
+                  {k === "video" && !live && !r.previews && (
                     <p className="visual-note">
                       Для тепловой карты загрузите файл и выполните новую
                       проверку.

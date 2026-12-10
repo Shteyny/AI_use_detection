@@ -327,3 +327,30 @@ async def live(ws: WebSocket, session_id: str):
         with Session(engine) as db:
             db.execute(delete(LiveSession).where(LiveSession.id == sid))
             db.commit()
+
+
+@app.websocket(P + "/live-preview/{session_id}")
+async def live_preview(ws: WebSocket, session_id: str):
+    from urllib.parse import urlparse
+
+    from ml_engine.live_preview import LivePreview
+
+    origin = ws.headers.get("origin")
+    if origin and urlparse(origin).netloc != ws.headers.get("host"):
+        await ws.close(code=1008)
+        return
+    await ws.accept()
+    try:
+        preview = await asyncio.to_thread(LivePreview)
+        while True:
+            data = await ws.receive_bytes()
+            if not data or len(data) > 512 * 1024:
+                await ws.close(code=1009)
+                return
+            result = await asyncio.to_thread(preview.render, data)
+            await ws.send_json(result)
+    except WebSocketDisconnect:
+        pass
+    except Exception:
+        logging.exception("Screen preview failed")
+        await ws.close(code=1011)
