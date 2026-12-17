@@ -1,0 +1,452 @@
+[
+  {
+    "path": "real/698.mp4",
+    "group": 95,
+    "label": 0,
+    "method": "FaceSwap",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "LIVE"
+  },
+  {
+    "path": "fake/FaceSwap/698_693.mp4",
+    "group": 95,
+    "label": 1,
+    "method": "FaceSwap",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "LIVE"
+  },
+  {
+    "path": "real/062.mp4",
+    "group": 96,
+    "label": 0,
+    "method": "Deepfakes",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "DEEPFAKE"
+  },
+  {
+    "path": "fake/Deepfakes/062_066.mp4",
+    "group": 96,
+    "label": 1,
+    "method": "Deepfakes",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "DEEPFAKE"
+  },
+  {
+    "path": "real/623.mp4",
+    "group": 97,
+    "label": 0,
+    "method": "Face2Face",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "LIVE"
+  },
+  {
+    "path": "fake/Face2Face/623_630.mp4",
+    "group": 97,
+    "label": 1,
+    "method": "Face2Face",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "LIVE"
+  },
+  {
+    "path": "real/897.mp4",
+    "group": 98,
+    "label": 0,
+    "method": "FaceShifter",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "LIVE"
+  },
+  {
+    "path": "fake/FaceShifter/897_969.mp4",
+    "group": 98,
+    "label": 1,
+    "method": "FaceShifter",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "UNKNOWN"
+  },
+  {
+    "path": "real/941.mp4",
+    "group": 99,
+    "label": 0,
+    "method": "NeuralTextures",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "LIVE"
+  },
+  {
+    "path": "fake/NeuralTextures/941_940.mp4",
+    "group": 99,
+    "label": 1,
+    "method": "NeuralTextures",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "LIVE"
+  },
+  {
+    "path": "real/262.mp4",
+    "group": 100,
+    "label": 0,
+    "method": "FaceSwap",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "LIVE"
+  },
+  {
+    "path": "fake/FaceSwap/262_301.mp4",
+    "group": 100,
+    "label": 1,
+    "method": "FaceSwap",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "DEEPFAKE"
+  },
+  {
+    "path": "real/087.mp4",
+    "group": 101,
+    "label": 0,
+    "method": "Deepfakes",
+    "split": "test",
+    "baseline": "LIVE",
+    "candidate": "LIVE"
+  },
+  {
+    "path": "fake/Deepfakes/087_081.mp4",
+    "group": 101,
+    "label": 1,
+    "method": "Deepfakes",
+    "split": "test",
+    "baseline": "LIVE",
+    "candidate": "UNKNOWN"
+  },
+  {
+    "path": "real/218.mp4",
+    "group": 102,
+    "label": 0,
+    "method": "Face2Face",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "DEEPFAKE"
+  },
+  {
+    "path": "fake/Face2Face/218_239.mp4",
+    "group": 102,
+    "label": 1,
+    "method": "Face2Face",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "DEEPFAKE"
+  },
+  {
+    "path": "real/663.mp4",
+    "group": 103,
+    "label": 0,
+    "method": "FaceShifter",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "UNKNOWN"
+  },
+  {
+    "path": "fake/FaceShifter/663_231.mp4",
+    "group": 103,
+    "label": 1,
+    "method": "FaceShifter",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "DEEPFAKE"
+  },
+  {
+    "path": "real/228.mp4",
+    "group": 104,
+    "label": 0,
+    "method": "NeuralTextures",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "LIVE"
+  },
+  {
+    "path": "fake/NeuralTextures/228_289.mp4",
+    "group": 104,
+    "label": 1,
+    "method": "NeuralTextures",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "UNKNOWN"
+  },
+  {
+    "path": "real/158.mp4",
+    "group": 105,
+    "label": 0,
+    "method": "FaceSwap",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "DEEPFAKE"
+  },
+  {
+    "path": "fake/FaceSwap/158_379.mp4",
+    "group": 105,
+    "label": 1,
+    "method": "FaceSwap",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "DEEPFAKE"
+  },
+  {
+    "path": "real/024.mp4",
+    "group": 106,
+    "label": 0,
+    "method": "Deepfakes",
+    "split": "test",
+    "baseline": "LIVE",
+    "candidate": "LIVE"
+  },
+  {
+    "path": "fake/Deepfakes/024_073.mp4",
+    "group": 106,
+    "label": 1,
+    "method": "Deepfakes",
+    "split": "test",
+    "baseline": "UNKNOWN",
+    "candidate": "UNKNOWN"
+  },
+  {
+    "path": "real/888.mp4",
+    "group": 107,
+    "label": 0,
+    "method": "Face2Face",
+    "split": "test",
+    "baseline": "LIVE",
+    "candidate": "UNKNOWN"
+  },
+  {
+    "path": "fake/Face2Face/888_937.mp4",
+    "group": 107,
+    "label": 1,
+    "method": "Face2Face",
+    "split": "test",
+    "baseline": "LIVE",
+    "candidate": "DEEPFAKE"
+  },
+  {
+    "path": "real/501.mp4",
+    "group": 108,
+    "label": 0,
+    "method": "FaceShifter",
+    "split": "test",
+    "baseline": "LIVE",
+    "candidate": "LIVE"
+  },
+  {
+    "path": "fake/FaceShifter/501_326.mp4",
+    "group": 108,
+    "label": 1,
+    "method": "FaceShifter",
+    "split": "test",
+    "baseline": "LIVE",
+    "candidate": "DEEPFAKE"
+  },
+  {
+    "path": "real/138.mp4",
+    "group": 109,
+    "label": 0,
+    "method": "NeuralTextures",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "LIVE"
+  },
+  {
+    "path": "fake/NeuralTextures/138_142.mp4",
+    "group": 109,
+    "label": 1,
+    "method": "NeuralTextures",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "LIVE"
+  },
+  {
+    "path": "real/148.mp4",
+    "group": 110,
+    "label": 0,
+    "method": "FaceSwap",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "DEEPFAKE"
+  },
+  {
+    "path": "fake/FaceSwap/148_133.mp4",
+    "group": 110,
+    "label": 1,
+    "method": "FaceSwap",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "DEEPFAKE"
+  },
+  {
+    "path": "real/931.mp4",
+    "group": 111,
+    "label": 0,
+    "method": "Deepfakes",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "LIVE"
+  },
+  {
+    "path": "fake/Deepfakes/931_936.mp4",
+    "group": 111,
+    "label": 1,
+    "method": "Deepfakes",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "UNKNOWN"
+  },
+  {
+    "path": "real/047.mp4",
+    "group": 112,
+    "label": 0,
+    "method": "Face2Face",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "DEEPFAKE"
+  },
+  {
+    "path": "fake/Face2Face/047_862.mp4",
+    "group": 112,
+    "label": 1,
+    "method": "Face2Face",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "DEEPFAKE"
+  },
+  {
+    "path": "real/841.mp4",
+    "group": 113,
+    "label": 0,
+    "method": "FaceShifter",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "UNKNOWN"
+  },
+  {
+    "path": "fake/FaceShifter/841_639.mp4",
+    "group": 113,
+    "label": 1,
+    "method": "FaceShifter",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "UNKNOWN"
+  },
+  {
+    "path": "real/054.mp4",
+    "group": 114,
+    "label": 0,
+    "method": "NeuralTextures",
+    "split": "test",
+    "baseline": "LIVE",
+    "candidate": "LIVE"
+  },
+  {
+    "path": "fake/NeuralTextures/054_071.mp4",
+    "group": 114,
+    "label": 1,
+    "method": "NeuralTextures",
+    "split": "test",
+    "baseline": "LIVE",
+    "candidate": "LIVE"
+  },
+  {
+    "path": "real/827.mp4",
+    "group": 115,
+    "label": 0,
+    "method": "FaceSwap",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "LIVE"
+  },
+  {
+    "path": "fake/FaceSwap/827_817.mp4",
+    "group": 115,
+    "label": 1,
+    "method": "FaceSwap",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "UNKNOWN"
+  },
+  {
+    "path": "real/261.mp4",
+    "group": 116,
+    "label": 0,
+    "method": "Deepfakes",
+    "split": "test",
+    "baseline": "UNKNOWN",
+    "candidate": "LIVE"
+  },
+  {
+    "path": "fake/Deepfakes/261_254.mp4",
+    "group": 116,
+    "label": 1,
+    "method": "Deepfakes",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "UNKNOWN"
+  },
+  {
+    "path": "real/840.mp4",
+    "group": 117,
+    "label": 0,
+    "method": "Face2Face",
+    "split": "test",
+    "baseline": "LIVE",
+    "candidate": "LIVE"
+  },
+  {
+    "path": "fake/Face2Face/840_800.mp4",
+    "group": 117,
+    "label": 1,
+    "method": "Face2Face",
+    "split": "test",
+    "baseline": "LIVE",
+    "candidate": "DEEPFAKE"
+  },
+  {
+    "path": "real/425.mp4",
+    "group": 118,
+    "label": 0,
+    "method": "FaceShifter",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "UNKNOWN"
+  },
+  {
+    "path": "fake/FaceShifter/425_485.mp4",
+    "group": 118,
+    "label": 1,
+    "method": "FaceShifter",
+    "split": "test",
+    "baseline": "DEEPFAKE",
+    "candidate": "DEEPFAKE"
+  },
+  {
+    "path": "real/741.mp4",
+    "group": 119,
+    "label": 0,
+    "method": "NeuralTextures",
+    "split": "test",
+    "baseline": "LIVE",
+    "candidate": "UNKNOWN"
+  },
+  {
+    "path": "fake/NeuralTextures/741_731.mp4",
+    "group": 119,
+    "label": 1,
+    "method": "NeuralTextures",
+    "split": "test",
+    "baseline": "LIVE",
+    "candidate": "UNKNOWN"
+  }
+]

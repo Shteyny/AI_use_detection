@@ -1,0 +1,11 @@
+{
+  "kind": "video",
+  "version": 1,
+  "encoder_path": "encoder.pth",
+  "head_path": "head.npz",
+  "aggregation": "track_median",
+  "epoch": 6,
+  "training_samples": 1018,
+  "validation_auc": 0.7506925207756233,
+  "validation_loss": 1.092705488204956
+}

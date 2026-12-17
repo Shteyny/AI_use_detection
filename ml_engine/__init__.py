@@ -35,6 +35,8 @@ def bundle(kind):
             raise FileNotFoundError("expanded_002 requires the exported head and WavLM Base Plus")
         return path
     path = ROOT / CONFIG[kind + "_checkpoint"]
+    if kind == "video" and os.getenv("VIDEO_MODEL") == "ff23":
+        path = ROOT / "checkpoints/ff23/video-ff23.json"
     data = json.loads(path.read_text(encoding="utf8"))
     if data["kind"] != kind or data["version"] != 1:
         raise ValueError("bundle")

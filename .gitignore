@@ -13,6 +13,12 @@ data/processed/*
 !data/processed/.gitkeep
 checkpoints/*
 !checkpoints/.gitkeep
+!checkpoints/ff23/
+checkpoints/ff23/*
+!checkpoints/ff23/encoder.pth
+!checkpoints/ff23/head.npz
+!checkpoints/ff23/video-ff23.json
+!checkpoints/ff23/results.json
 !checkpoints/video-uadfv.json
 !checkpoints/video-uadfv.npz
 reports/
