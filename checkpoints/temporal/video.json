@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "kind": "video",
+  "weights": "best.pt",
+  "aggregation": "track_median",
+  "epoch": 13,
+  "pairs": 790,
+  "loss": 1.1516971459871606,
+  "auc": 0.8545496589201064,
+  "scale": 1.0874029256650637,
+  "bias": -0.26998668085602406,
+  "usable": 558
+}

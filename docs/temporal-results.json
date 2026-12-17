@@ -1,0 +1,54 @@
+{
+  "all": {
+    "baseline": {
+      "real": {
+        "LIVE": 33,
+        "UNKNOWN": 31,
+        "DEEPFAKE": 36
+      },
+      "fake": {
+        "DEEPFAKE": 192,
+        "LIVE": 135,
+        "UNKNOWN": 173
+      }
+    },
+    "candidate": {
+      "real": {
+        "LIVE": 66,
+        "UNKNOWN": 24,
+        "DEEPFAKE": 10
+      },
+      "fake": {
+        "DEEPFAKE": 268,
+        "UNKNOWN": 130,
+        "LIVE": 102
+      }
+    }
+  },
+  "fresh": {
+    "baseline": {
+      "real": {
+        "LIVE": 21,
+        "UNKNOWN": 22,
+        "DEEPFAKE": 7
+      },
+      "fake": {
+        "DEEPFAKE": 55,
+        "LIVE": 83,
+        "UNKNOWN": 112
+      }
+    },
+    "candidate": {
+      "real": {
+        "LIVE": 37,
+        "UNKNOWN": 11,
+        "DEEPFAKE": 2
+      },
+      "fake": {
+        "DEEPFAKE": 116,
+        "UNKNOWN": 77,
+        "LIVE": 57
+      }
+    }
+  }
+}

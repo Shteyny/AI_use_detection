@@ -37,10 +37,17 @@ def bundle(kind):
     path = ROOT / CONFIG[kind + "_checkpoint"]
     if kind == "video" and os.getenv("VIDEO_MODEL") == "ff23":
         path = ROOT / "checkpoints/ff23/video-ff23.json"
+    if kind == "video" and os.getenv("VIDEO_MODEL") == "temporal":
+        path = ROOT / "checkpoints/temporal/video.json"
     data = json.loads(path.read_text(encoding="utf8"))
     if data["kind"] != kind or data["version"] != 1:
         raise ValueError("bundle")
-    for key in ("encoder_path", "head_path"):
+    keys = (
+        ("weights",)
+        if kind == "video" and os.getenv("VIDEO_MODEL") == "temporal"
+        else ("encoder_path", "head_path")
+    )
+    for key in keys:
         if not (path.parent / data[key]).exists():
             raise FileNotFoundError(key)
     if kind == "video" and not (ROOT / CONFIG["face_detector"]).is_file():
@@ -71,7 +78,11 @@ def model(kind):
                 device = os.getenv("DEVICE", "auto")
                 if device not in ("auto", "cpu", "cuda"):
                     raise ValueError("DEVICE")
-                if use_expanded(kind):
+                if kind == "video" and os.getenv("VIDEO_MODEL") == "temporal":
+                    from ai_use_detection.models.temporal import TemporalClassifier
+
+                    CACHE[kind] = TemporalClassifier(path, device)
+                elif use_expanded(kind):
                     from ml_engine.expanded_audio import ExpandedAudioClassifier
 
                     CACHE[kind] = ExpandedAudioClassifier(path, encoder_dir(ROOT), device)

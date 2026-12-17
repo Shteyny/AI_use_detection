@@ -27,3 +27,7 @@ reports/
 node_modules/
 *.db
 .tools/
+!checkpoints/temporal/
+checkpoints/temporal/*
+!checkpoints/temporal/best.pt
+!checkpoints/temporal/video.json
