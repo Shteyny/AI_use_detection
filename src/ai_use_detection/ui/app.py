@@ -66,6 +66,10 @@ def load_classifier(path: str, kind: str):
     if Path(path).suffix.lower() == ".json":
         from ai_use_detection.models.transfer import TransferClassifier
 
+        if kind == "video" and "weights" in json.loads(Path(path).read_text(encoding="utf8")):
+            from ai_use_detection.models.temporal import TemporalClassifier
+
+            return TemporalClassifier(path)
         return TransferClassifier(path, kind)
     return TorchVideoClassifier(path) if kind == "video" else TorchAudioClassifier(path)
 

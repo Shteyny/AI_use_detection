@@ -35,16 +35,20 @@ def bundle(kind):
             raise FileNotFoundError("expanded_002 requires the exported head and WavLM Base Plus")
         return path
     path = ROOT / CONFIG[kind + "_checkpoint"]
-    if kind == "video" and os.getenv("VIDEO_MODEL") == "ff23":
-        path = ROOT / "checkpoints/ff23/video-ff23.json"
-    if kind == "video" and os.getenv("VIDEO_MODEL") == "temporal":
-        path = ROOT / "checkpoints/temporal/video.json"
+    if kind == "video":
+        variant = os.getenv("VIDEO_MODEL") or "temporal"
+        if variant == "baseline":
+            path = ROOT / "checkpoints/video-uadfv.json"
+        elif variant == "ff23":
+            path = ROOT / "checkpoints/ff23/video-ff23.json"
+        elif variant != "temporal":
+            raise ValueError("VIDEO_MODEL")
     data = json.loads(path.read_text(encoding="utf8"))
     if data["kind"] != kind or data["version"] != 1:
         raise ValueError("bundle")
     keys = (
         ("weights",)
-        if kind == "video" and os.getenv("VIDEO_MODEL") == "temporal"
+        if path == ROOT / "checkpoints/temporal/video.json"
         else ("encoder_path", "head_path")
     )
     for key in keys:
@@ -78,7 +82,7 @@ def model(kind):
                 device = os.getenv("DEVICE", "auto")
                 if device not in ("auto", "cpu", "cuda"):
                     raise ValueError("DEVICE")
-                if kind == "video" and os.getenv("VIDEO_MODEL") == "temporal":
+                if path == ROOT / "checkpoints/temporal/video.json":
                     from ai_use_detection.models.temporal import TemporalClassifier
 
                     CACHE[kind] = TemporalClassifier(path, device)

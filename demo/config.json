@@ -72,7 +72,7 @@
                          "truth":  "DEEPFAKE"
                      }
                  ],
-    "video_checkpoint":  "checkpoints/video-uadfv.json",
+    "video_checkpoint":  "checkpoints/temporal/video.json",
     "evaluation":  "Audio expanded_002: modern validation n=224, Recall=0.813, Specificity=0.821, F1=0.816. Video: UADFV + DeepfakeTIMIT. UADFV development check, 20 videos sampled: 15 correct, 1 error, 4 unknown. Accuracy on new sources is unverified.",
     "face_detector":  "checkpoints/face_detection_yunet_2023mar.onnx"
 }
