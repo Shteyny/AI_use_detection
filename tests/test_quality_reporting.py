@@ -60,3 +60,55 @@ def test_video_intervals_do_not_mix_people():
     assert len(report["intervals"]) == 2
     assert report["coverage"] == 0.6
     assert all(i["end_s"] == pytest.approx(0.12) for i in report["intervals"])
+
+
+def test_file_verdict_requires_disjoint_strong_windows_on_one_track():
+    events = [
+        {"track_id": 1, "frame": i, "label": "DEEPFAKE", "score": 0.99} for i in range(15, 32)
+    ]
+    for i in (0, 8, 16):
+        events[i].update(window_start=i, window_score=0.99)
+
+    def verdict(rows):
+        return video_report(rows, 32, 30, "test", 0)["label"]
+
+    assert verdict(events[:16]) == "UNKNOWN"  # only overlapping windows and cached labels
+    assert verdict(events) == "DEEPFAKE"
+    assert verdict([*events[:-1], {**events[-1], "track_id": 2}]) == "UNKNOWN"
+    assert verdict([*events[:8], {**events[8], "window_score": 0.6}, *events[9:]]) == "UNKNOWN"
+    assert verdict([*events[:10], *events[11:]]) == "UNKNOWN"
+    assert verdict([{**events[0], "label": "LIVE", "window_score": 0.1}]) == "LIVE"
+    assert verdict([]) == "UNKNOWN"
+
+
+def test_mixed_speech_keeps_intervals_for_review():
+    windows = [
+        {"start_s": 0, "end_s": 2, "label": "LIVE"},
+        {"start_s": 2, "end_s": 4, "label": "TTS"},
+    ]
+    report = audio_report(windows, "test", 4, 10)
+    assert report["label"] == "UNKNOWN"
+    assert report["review_required"]
+    assert report["windows"] == windows
+
+
+def test_track_median_ignores_cached_labels_and_keeps_faces_separate():
+    from ai_use_detection.application.reporting import track_verdict
+
+    def track(person, scores):
+        return [{"track_id": person, "window_score": p} for p in scores]
+
+    original = track(1, [0.1, 0.9, 0.2])
+    cached = [{"track_id": 1, "score": 0.99}] * 10
+    assert track_verdict(original + cached) == "LIVE"
+    assert track_verdict(original + track(2, [0.9, 0.7, 0.3])) == "DEEPFAKE"
+    assert track_verdict(track(1, [0.9]) + track(2, [0.8, 0.9])) == "UNKNOWN"
+    assert track_verdict(track(1, [0.1, 0.5, 0.9])) == "UNKNOWN"
+
+
+def test_sparse_beeps_and_steady_tone_are_not_speech():
+    time = np.arange(32000) / 16000
+    tone = 0.2 * np.sin(2 * np.pi * 400 * time)
+    beeps = tone * ((time % 0.5) < 0.04)
+    assert not assess_audio(beeps, 16000).usable
+    assert not assess_audio(tone, 16000).usable

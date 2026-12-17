@@ -92,17 +92,44 @@ class TransferClassifier:
         self.encoder = (SpeechEncoder if kind == "audio" else VisionEncoder)(
             str((root / self.info["encoder_path"]).resolve()), device
         )
-        with np.load(root / self.info["head_path"], allow_pickle=False) as head:
-            self.mean, self.scale = head["mean"], head["scale"]
-            self.coef, self.intercept = head["coef"], float(head["intercept"].item())
-        if self.mean.shape != self.scale.shape or self.coef.shape != self.mean.shape:
-            raise ValueError("invalid linear classifier dimensions")
-        if np.any(self.scale <= 0) or not all(
-            np.isfinite(v).all() for v in (self.mean, self.scale, self.coef, self.intercept)
-        ):
-            raise ValueError("nonfinite or invalid classifier parameters")
+        self.primary = self._load_head(root / self.info["head_path"])
+        self.mean, self.scale, self.coef, self.intercept = self.primary
+        self.fallback = None
+        if kind == "video" and self.info.get("fallback_head"):
+            self.fallback = self._load_head(root / self.info["fallback_head"])
+            if self.fallback[0].shape != self.mean.shape:
+                raise ValueError("incompatible video heads")
         self.kind = kind
         self.positive = DetectionLabel.TTS if kind == "audio" else DetectionLabel.DEEPFAKE
+
+    @staticmethod
+    def _load_head(path):
+        with np.load(path, allow_pickle=False) as head:
+            mean, scale = head["mean"], head["scale"]
+            coef, intercept = head["coef"], float(head["intercept"].item())
+        if mean.shape != scale.shape or coef.shape != mean.shape:
+            raise ValueError("invalid linear classifier dimensions")
+        if np.any(scale <= 0) or not all(
+            np.isfinite(v).all() for v in (mean, scale, coef, intercept)
+        ):
+            raise ValueError("nonfinite or invalid classifier parameters")
+        return mean, scale, coef, intercept
+
+    def _select_head(self, vector):
+        if self.fallback is None:
+            return self.primary
+
+        # Compare the same encoder features against the two training centroids.
+        def similarity(center):
+            norm = np.linalg.norm(vector) * np.linalg.norm(center)
+            return float(vector @ center / norm) if norm else 0.0
+
+        similarity_new = similarity(self.mean)
+        if similarity_new < self.info["min_similarity"] or similarity_new <= similarity(
+            self.fallback[0]
+        ):
+            return self.fallback
+        return self.primary
 
     def explain(self, samples) -> dict:
         """Grad-CAM of the trained positive logit for the last sampled frame."""
@@ -129,9 +156,10 @@ class TransferClassifier:
             flattened = activations.flatten(2)
             spatial = torch.cat([flattened.mean(2), flattened.std(2, unbiased=False)], dim=1)
             features = torch.cat([spatial.mean(0), spatial.std(0, unbiased=False)], dim=0)
+            center, scale, coef, intercept = self._select_head(features.detach().cpu().numpy())
             logit = (
-                (features - features.new_tensor(self.mean)) / features.new_tensor(self.scale)
-            ) @ features.new_tensor(self.coef) + self.intercept
+                (features - features.new_tensor(center)) / features.new_tensor(scale)
+            ) @ features.new_tensor(coef) + intercept
             gradient = torch.autograd.grad(logit, activations)[0]
             weights = gradient.mean(dim=(2, 3), keepdim=True)
             heatmap = (activations * weights).sum(1).relu()[-1]
@@ -145,7 +173,11 @@ class TransferClassifier:
             }
 
     def probabilities(self, features: np.ndarray) -> np.ndarray:
-        logit = ((features - self.mean) / self.scale) @ self.coef + self.intercept
+        logits = []
+        for vector in features:
+            center, scale, coef, intercept = self._select_head(vector)
+            logits.append(((vector - center) / scale) @ coef + intercept)
+        logit = np.asarray(logits)
         return 1.0 / (1.0 + np.exp(-np.clip(logit, -50, 50)))
 
     def predict(self, samples, sample_rate: int | None = None) -> DetectionResult:
@@ -172,4 +204,6 @@ class TransferClassifier:
             probabilities,
             "Решение обученного классификатора по признакам энкодера; "
             "оценка не является доказательством подделки",
+            fallback_head=self.fallback is not None
+            and self._select_head(features[0]) is self.fallback,
         )

@@ -24,6 +24,7 @@ type Point = {
   start_s: number;
   end_s?: number;
   score: number | null;
+  window_score?: number;
   label: string;
   track_id?: number;
   reason_ru?: string;
@@ -49,6 +50,10 @@ export type Output = {
   processing_s?: number;
 };
 export function Results({ data, live = false }: { data: Output; live?: boolean }) {
+  const findings = [
+    data.video?.label === "DEEPFAKE" && "Видеомодель отметила признаки изменения лица.",
+    data.audio?.label === "TTS" && "Аудиомодель отметила признаки синтеза речи.",
+  ].filter(Boolean);
   return (
     <>
       {data.audio &&
@@ -62,8 +67,8 @@ export function Results({ data, live = false }: { data: Output; live?: boolean }
               {data.audio.label}.
             </p>
             <strong>
-              {data.video.label === "DEEPFAKE" || data.audio.label === "TTS"
-                ? "Обнаружены признаки синтеза"
+              {findings.length
+                ? findings.join(" ")
                 : data.video.label === "LIVE" && data.audio.label === "LIVE"
                   ? "Обе модели классифицировали материал как LIVE"
                   : "Недостаточно данных для полного вывода"}
@@ -71,7 +76,7 @@ export function Results({ data, live = false }: { data: Output; live?: boolean }
           </section>
         )}
       {data.processing_s != null && <p>Обработка · {data.processing_s} с</p>}
-      {data.warnings.map((w) => (
+      {data.warnings.filter((w) => !live || !/^(audio|video): (absent|insufficient_data)$/.test(w)).map((w) => (
         <p role="alert" key={w}>
           {w}
         </p>
@@ -80,8 +85,13 @@ export function Results({ data, live = false }: { data: Output; live?: boolean }
         const c = data[k],
           r = c?.report,
           points = r?.windows || r?.events || [];
+        const windows = k === "video"
+          ? points.filter((p) => typeof p.window_score === "number")
+          : [];
+        const chartPoints = windows.length ? windows : points;
+        const hasWindowScores = windows.length > 0;
         return (
-          c && (
+          c && !(live && c.status === "absent") && (
             <section key={k}>
               <h2>
                 {k === "audio" ? "Анализ аудио" : "Анализ видео"} · {c.label}
@@ -117,25 +127,30 @@ export function Results({ data, live = false }: { data: Output; live?: boolean }
                       </p>
                     )}
                   <small>
-                    Покрытие {Math.round(100 * r.coverage)}% · Оценка выбранного
-                    класса по времени (с)
+                    Покрытие {Math.round(100 * r.coverage)}% ·{" "}
+                    {hasWindowScores
+                      ? `Оценка DEEPFAKE по окнам лица (всего ${windows.length}). Время в секундах по концу окна.`
+                      : "Оценка выбранного класса по времени (с)"}
                   </small>
                   {points.length > 0 && (
                     <>
                       <ResponsiveContainer width="100%" height={165}>
                         <LineChart
-                          data={points.filter(
-                            (_, i) => i % Math.ceil(points.length / 600) === 0,
+                          data={chartPoints.filter(
+                            (_, i) => i % Math.ceil(chartPoints.length / 600) === 0,
                           )}
                         >
                           <XAxis
+                            type="number"
+                            domain={[0, "dataMax"]}
                             dataKey="start_s"
                             tickFormatter={(v) => Number(v).toFixed(1)}
                           />
                           <YAxis domain={[0, 1]} width={32} />
                           <Tooltip contentStyle={{ background: "#151e29" }} />
                           <Line
-                            dataKey="score"
+                            name={hasWindowScores ? "Оценка DEEPFAKE" : "Оценка класса"}
+                            dataKey={hasWindowScores ? "window_score" : "score"}
                             stroke="#62e0c3"
                             isAnimationActive={false}
                             dot={{ r: 2 }}
@@ -198,7 +213,7 @@ export function Details() {
     queryFn: () => get(path + "/result"),
     enabled: done,
   });
-  const { data: last } = useQuery<{ id: string; file: File }>({
+  const { data: last } = useQuery<{ id: string; file: File; recording?: boolean }>({
     queryKey: ["playback-file"],
     enabled: false,
   });
@@ -225,6 +240,15 @@ export function Details() {
       <p>
         {row.data?.status} · {row.data?.info.duration?.toFixed(1) ?? "—"} с
       </p>
+      {last?.recording && last.id === id && source && (
+        <section>
+          <h2>Запись мониторинга</h2>
+          {!maps?.length && <video src={source} controls playsInline />}
+          <a className="btn" href={source} download={last.file.name}>Скачать запись</a>
+          <p>В истории хранится отчёт. Для повторного просмотра после перезагрузки сохраните видео.</p>
+          <Link to="/live-monitor">Новый мониторинг</Link>
+        </section>
+      )}
       {row.data && ["running", "queued"].includes(row.data.status) && (
         <section className="analysis-progress" aria-live="polite">
           <div className="scan-line" />

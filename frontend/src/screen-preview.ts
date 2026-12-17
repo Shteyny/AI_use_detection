@@ -38,7 +38,7 @@ export function screenPreview(
   socket.onmessage = (event) => {
     if (closed) return;
     display(JSON.parse(event.data));
-    timer = window.setTimeout(send, 35);
+    timer = window.setTimeout(send, 100);
   };
   socket.onclose = () => {
     if (!closed) unavailable();

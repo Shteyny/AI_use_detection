@@ -25,6 +25,8 @@ class FaceObservation:
     bbox: tuple
     result: DetectionResult
     priority: TriageStatus
+    window_start_frame_offset: int | None = None
+    window_deepfake_score: float | None = None
 
 
 class VideoPipeline:
@@ -90,12 +92,14 @@ class VideoPipeline:
             window.append(prepare_face(frame, track.bbox))
             count = self._counts.get(key, 0) + 1
             self._counts[key] = count
+            raw_score = None
             if self.classifier and len(window) == self.window_size:
                 if (
                     key not in self._results
                     or (count - self.window_size) % self.inference_stride == 0
                 ):
                     result = self.classifier.predict(list(window))
+                    raw_score = result.probabilities.get(DetectionLabel.DEEPFAKE)
                     previous = self._results.get(key)
                     if previous and result.probabilities and previous.probabilities:
                         probs = {
@@ -104,7 +108,13 @@ class VideoPipeline:
                             for label in result.probabilities.keys() | previous.probabilities.keys()
                         }
                         label = max(probs, key=probs.get)
-                        result = DetectionResult(label, probs[label], probs, result.explanation)
+                        result = DetectionResult(
+                            label,
+                            probs[label],
+                            probs,
+                            result.explanation,
+                            fallback_head=result.fallback_head,
+                        )
                     self._results[key] = result
             result = self._results.get(
                 key,
@@ -117,7 +127,14 @@ class VideoPipeline:
                 ),
             )
             observations.append(
-                FaceObservation(key, track.bbox, result, self.triage.evaluate(result))
+                FaceObservation(
+                    key,
+                    track.bbox,
+                    result,
+                    self.triage.evaluate(result),
+                    self.window_size - 1 if raw_score is not None else None,
+                    raw_score,
+                )
             )
         self.last_latency_ms = (perf_counter() - start) * 1000
         return observations

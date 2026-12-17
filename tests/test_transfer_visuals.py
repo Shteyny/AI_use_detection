@@ -4,12 +4,13 @@ import numpy as np
 import pytest
 
 
-def test_gradcam_matches_classifier_without_changing_prediction():
+@pytest.mark.parametrize("filename", ["video-efficientnet.json", "video-uadfv.json"])
+def test_gradcam_matches_classifier_without_changing_prediction(filename):
     torch = pytest.importorskip("torch")
     from ai_use_detection.core.domain.labels import DetectionLabel
     from ai_use_detection.models.transfer import TransferClassifier
 
-    bundle = Path(__file__).resolve().parents[1] / "checkpoints/video-efficientnet.json"
+    bundle = Path(__file__).resolve().parents[1] / "checkpoints" / filename
     if not bundle.is_file():
         pytest.skip("requires published video weights")
     torch.set_num_threads(2)

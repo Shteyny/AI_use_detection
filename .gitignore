@@ -13,6 +13,8 @@ data/processed/*
 !data/processed/.gitkeep
 checkpoints/*
 !checkpoints/.gitkeep
+!checkpoints/video-uadfv.json
+!checkpoints/video-uadfv.npz
 reports/
 
 .venv310/

@@ -326,6 +326,15 @@ def main() -> None:
                         detailed_events.extend(
                             {
                                 "frame": index,
+                                **(
+                                    {
+                                        "window_start": index - o.window_start_frame_offset,
+                                        "window_score": o.window_deepfake_score,
+                                        "fallback_head": o.result.fallback_head,
+                                    }
+                                    if o.window_start_frame_offset is not None
+                                    else {}
+                                ),
                                 "track_id": o.track_id,
                                 "label": o.result.label.value,
                                 "score": o.result.confidence,
@@ -352,6 +361,7 @@ def main() -> None:
                         fps,
                         Path(video_path).stem if video_path else "не загружена",
                         (perf_counter() - started) * 1000,
+                        aggregation=getattr(video_model, "info", {}).get("aggregation", "legacy"),
                     )
                 )
                 st.download_button(

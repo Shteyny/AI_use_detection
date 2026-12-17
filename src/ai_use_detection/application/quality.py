@@ -49,6 +49,17 @@ def assess_audio(samples: np.ndarray, sample_rate: int) -> AudioQuality:
         reasons.append("Для устойчивого анализа требуется не менее двух секунд")
     if dbfs < -55:
         reasons.append("Сигнал слишком тихий или содержит тишину")
+    elif duration >= 2 - 1e-6:
+        # A VAD can remain active after short notification beeps. Check actual
+        # energy in 40 ms frames and reject near-pure tones before inference.
+        size = max(1, round(sample_rate * 0.04))
+        frames = values[: len(values) // size * size].reshape(-1, size)
+        power = np.abs(np.fft.rfft(frames * np.hanning(size))) ** 2
+        energy = power.sum(axis=1)
+        if np.mean(energy > energy.max() * 0.01) < 0.2:
+            reasons.append("Слишком мало активного звука для проверки речи")
+        elif power.sum(axis=0).max() > 0.5 * energy.sum():
+            reasons.append("В записи преобладает однотонный сигнал")
     if clipping > 0.1:
         reasons.append("Сильная перегрузка сигнала: более 10% отсчётов у предела амплитуды")
     if speech is not None and speech < 0.1:

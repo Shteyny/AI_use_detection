@@ -49,6 +49,8 @@ class LiveSession(Base):
 
 
 pool = ThreadPoolExecutor(1)
+# A long file upload must not monopolize the live segment queue.
+live_pool = ThreadPoolExecutor(1)
 jobs = {}
 processing_previews = {}
 LIMIT = 256 * 1024 * 1024
@@ -273,6 +275,22 @@ async def remove(id: str):
         db.commit()
 
 
+def confirm_live_speech(output, offset, previous_tts):
+    """Only raise a live speech alert for adjacent positive segments."""
+    audio = output.get("audio", {})
+    if audio.get("label") != "TTS":
+        return None
+    if previous_tts is None or offset - previous_tts > 5:
+        audio["label"] = "UNKNOWN"
+        report = audio["report"]
+        report["label"] = "UNKNOWN"
+        report["conclusion_ru"] = (
+            "Есть признаки синтеза в одном фрагменте. "
+            "Для предупреждения требуется повторное срабатывание в следующем фрагменте."
+        )
+    return offset
+
+
 @app.websocket(P + "/live/{session_id}")
 async def live(ws: WebSocket, session_id: str):
     import math
@@ -289,6 +307,7 @@ async def live(ws: WebSocket, session_id: str):
         db.commit()
     try:
         last = -1
+        previous_tts = None
         while True:
             meta = await asyncio.wait_for(ws.receive_json(), 300)
             offset = float(meta["offset"])
@@ -312,11 +331,12 @@ async def live(ws: WebSocket, session_id: str):
                     finally:
                         source.unlink(missing_ok=True)
 
-                future = pool.submit(work, path, info["kinds"])
+                future = live_pool.submit(work, path, info["kinds"])
             except BaseException:
                 path.unlink(missing_ok=True)
                 raise
             output = await asyncio.wait_for(asyncio.shield(asyncio.wrap_future(future)), 120)
+            previous_tts = confirm_live_speech(output, offset, previous_tts)
             await ws.send_json(dict(output, offset=offset))
     except WebSocketDisconnect:
         pass

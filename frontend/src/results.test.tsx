@@ -28,5 +28,20 @@ it("flags synthesized speech in a video with a LIVE image", () => {
     />,
   );
   expect(html).toContain("Совместная проверка");
-  expect(html).toContain("Обнаружены признаки синтеза");
+  expect(html).toContain("Аудиомодель отметила признаки синтеза речи.");
+  expect(html).not.toContain("признаки изменения лица");
+});
+
+it("counts fresh face windows and excludes repeated frame labels from the video graph", () => {
+  const events = [
+    { start_s: 0.5, track_id: 1, label: "LIVE", score: 0.9, window_score: 0.1 },
+    { start_s: 0.6, track_id: 1, label: "LIVE", score: 0.9 },
+    { start_s: 0.8, track_id: 1, label: "DEEPFAKE", score: 0.6, window_score: 0.8 },
+  ];
+  const render = (rows: typeof events) => renderToStaticMarkup(
+    <Results data={{ warnings: [], video: { status: "completed", label: "UNKNOWN",
+      report: { events: rows, coverage: 1, conclusion_ru: "" } } }} />,
+  );
+  expect(render(events)).toContain("Оценка DEEPFAKE по окнам лица (всего 2)");
+  expect(render([events[1]])).toContain("Оценка выбранного класса");
 });

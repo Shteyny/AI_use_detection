@@ -154,6 +154,15 @@ def video(path, classifier, *, with_visuals=True, on_frame=None):
                 events.append(
                     dict(
                         frame=i,
+                        **(
+                            {
+                                "window_start": i - obs.window_start_frame_offset,
+                                "window_score": obs.window_deepfake_score,
+                                "fallback_head": obs.result.fallback_head,
+                            }
+                            if obs.window_start_frame_offset is not None
+                            else {}
+                        ),
                         start_s=t,
                         track_id=obs.track_id,
                         label=r.label.value,
@@ -231,7 +240,12 @@ def video(path, classifier, *, with_visuals=True, on_frame=None):
     if fps > 120:
         raise ValueError("fps")
     report = video_report(
-        events, count, fps, classifier.bundle_path.name, (perf_counter() - start) * 1000
+        events,
+        count,
+        fps,
+        classifier.bundle_path.name,
+        (perf_counter() - start) * 1000,
+        aggregation=getattr(classifier, "info", {}).get("aggregation", "legacy"),
     )
     if with_visuals:
         report["previews"] = previews
@@ -243,7 +257,7 @@ def video(path, classifier, *, with_visuals=True, on_frame=None):
 
 def analyze(path, kinds, *, with_visuals=True, on_frame=None):
     out = {"warnings": []}
-    for k, fn, positive in [("video", video, "DEEPFAKE"), ("audio", audio, "TTS")]:
+    for k, fn in [("video", video), ("audio", audio)]:
         item = out[k] = dict(status="absent", label="UNKNOWN", score=None)
         if k not in kinds:
             out["warnings"].append(k + ": absent")
@@ -251,13 +265,7 @@ def analyze(path, kinds, *, with_visuals=True, on_frame=None):
         try:
             options = {"on_frame": on_frame} if k == "video" and on_frame else {}
             report = fn(path, model(k), with_visuals=with_visuals, **options)
-            label = (
-                positive
-                if report["review_required"]
-                else "LIVE"
-                if report["coverage"]
-                else "UNKNOWN"
-            )
+            label = report["label"]
             item.update(status="completed", label=label, report=report)
             if label == "UNKNOWN":
                 out["warnings"].append(k + ": insufficient_data")

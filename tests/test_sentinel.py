@@ -71,3 +71,22 @@ def test_expanded_uses_saved_threshold_with_mock_encoder(monkeypatch):
         result = detector.predict(sample, 16000)
         assert result.label == expected
         assert result.probabilities[DetectionLabel.TTS] == pytest.approx(score)
+
+
+def test_live_speech_alert_requires_adjacent_segments():
+    from backend.app.main import confirm_live_speech
+
+    def segment(label):
+        return {"audio": {"label": label, "report": {"label": label, "windows": [label]}}}
+
+    first = segment("TTS")
+    previous = confirm_live_speech(first, 0, None)
+    assert first["audio"]["label"] == first["audio"]["report"]["label"] == "UNKNOWN"
+    assert first["audio"]["report"]["windows"] == ["TTS"]
+    second = segment("TTS")
+    previous = confirm_live_speech(second, 4.25, previous)
+    assert second["audio"]["label"] == "TTS"
+    skipped = segment("TTS")
+    assert confirm_live_speech(skipped, 13, previous) == 13
+    assert skipped["audio"]["label"] == "UNKNOWN"
+    assert confirm_live_speech(segment("LIVE"), 17, 13) is None
